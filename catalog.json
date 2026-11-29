@@ -338,5 +338,15 @@
     "path": "stage-timer.html",
     "category": "日常时间",
     "test": "node --test test-stage-timer.mjs"
+  },
+  {
+    "id": 35,
+    "date": "2026-11-29",
+    "slug": "screen-check",
+    "title": "屏幕纯色检查器 / Screen Check",
+    "problem": "检查显示器或手机屏幕时，需要用干净的纯色背景人工查看固定亮点、暗点或色块",
+    "path": "screen-check.html",
+    "category": "日常设备",
+    "test": "node --test test-screen-check.mjs"
   }
 ]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="用六种纯色覆盖网页可视区域，手动检查屏幕固定亮点、暗点和色块，支持触摸与键盘切换。">
+<title>屏幕纯色检查器 / Screen Check · Daily Useful Tools</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#243b31;font:16px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif}body.checking{overflow:hidden}main{max-width:1040px;margin:auto;padding:24px 28px}nav{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #d5dbcf;padding-bottom:20px}a{color:inherit;text-underline-offset:4px}.brand{font-weight:750}h1{font-size:clamp(34px,6vw,54px);line-height:1.2;letter-spacing:-.035em;margin:40px 0 16px}p{color:#526258}.intro{max-width:720px}.panel{background:#fffef9;border:1px solid #d5dbcf;border-radius:16px;padding:26px;margin:30px 0}h2{font-size:22px;margin:0 0 16px}.palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0}button{font:inherit;min-height:44px;border:1px solid #b7c2b3;border-radius:8px;padding:10px 17px;background:#fffef9;color:inherit;cursor:pointer}button.primary{background:#243b31;color:white;border-color:#243b31}.choice{padding:12px;min-width:0;text-align:left}.choice[aria-pressed="true"]{outline:3px solid #243b31;outline-offset:2px}.swatch{display:block;width:100%;height:76px;border:1px solid #b7c2b3;border-radius:5px;margin-bottom:10px}.hex{display:block;font-size:14px;color:#526258}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hint{font-size:14px;color:#526258}.status{min-height:28px;color:#a64526}.instructions{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}kbd{font:inherit;font-size:14px;border:1px solid #b7c2b3;border-radius:4px;padding:1px 5px;background:#fffef9}button:focus-visible,a:focus-visible{outline:3px solid #a64526;outline-offset:4px}footer{border-top:1px solid #d5dbcf;margin-top:30px;padding:20px 0;font-size:14px;color:#526258}#screen{position:fixed;inset:0;z-index:1000;background:#fff;overscroll-behavior:none;outline:none;touch-action:manipulation}#controls{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 32px));padding:18px;border:1px solid #b7c2b3;border-radius:14px;background:#fffef9;color:#243b31;box-shadow:0 3px 24px #0002}#color-label{font-size:20px;font-weight:750;margin:0 0 12px}#controls p{margin:12px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:720px){main{padding:18px}.panel{padding:20px}.palette{grid-template-columns:repeat(3,minmax(0,1fr))}.instructions{grid-template-columns:1fr;gap:12px}nav{font-size:14px}h1{margin-top:30px}.choice{padding:10px}.swatch{height:62px}#controls{padding:16px}#controls button{padding:9px 12px}}
+</style></head>
+<body><main id="main">
+<nav><a class="brand" href="./index.html">Daily Useful Tools</a><a href="https://github.com/zhongwilliam51-crypto/daily-useful-tools">GitHub</a></nav>
+<h1>换个纯色，仔细看看屏幕。</h1><p class="intro">检查显示器或手机屏幕时，把网页可视区域铺成白、黑、红、绿、蓝、灰，逐个查看是否有位置固定的亮点、暗点或色块。</p>
+<section class="panel"><h2>选择起始颜色</h2><p>进入后可手动切色，也可以隐藏全部控制条，让颜色完整覆盖网页区域。</p>
+<div class="palette" id="palette" aria-label="起始颜色"></div>
+<div class="row"><button id="start" class="primary" type="button">进入纯色检查</button><span class="hint" id="selection">当前选择：白色</span></div><p class="status" id="status" role="status" aria-live="polite">准备好后进入检查，随时可以退出。</p></section>
+<div class="instructions"><section><h2>电脑：按键切换</h2><p><kbd>←</kbd> <kbd>→</kbd> 切换颜色；焦点在背景时，空格切到下一色。<kbd>1</kbd>–<kbd>6</kbd> 直接选色；<kbd>H</kbd> 显示或隐藏控制条；<kbd>Esc</kbd> 结束检查。</p><p class="hint">控制条上的按钮也可通过 Tab 和空格操作。</p></section><section><h2>手机：轻触背景</h2><p>轻触纯色背景可隐藏或调出控制条。使用“上一色”“下一色”切换，点击“结束检查”返回。</p><p class="hint">只在手动操作时换色，不自动循环或闪烁。</p></section></div>
+<p class="hint">此页覆盖当前网页可视区域，浏览器工具栏和系统界面不在检查范围。可自行把浏览器切换为全屏。结果需人工观察；本工具不自动识别、修复像素，也不测量色准或出具硬件检测结论。</p>
+<footer>无注册、无依赖，不调用摄像头或读取设备信息，不上传、不保存检查记录。下载本页后可离线使用。</footer>
+</main>
+<div id="screen" role="dialog" aria-modal="true" aria-label="屏幕纯色检查" tabindex="-1" hidden>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+<div id="controls"><div id="color-label"></div><div class="row"><button id="previous" type="button">上一色</button><button id="next" type="button">下一色</button><button id="hide" type="button">隐藏控制条</button><button id="finish" type="button">结束检查</button></div><p class="hint">轻触背景或按 H 调出控制条，Esc 结束。覆盖范围为网页可视区域。</p></div>
+</div>
+<script id="screen-check-core">
+const SCREEN_COLORS=Object.freeze([
+  Object.freeze({name:'白色',hex:'#ffffff'}),Object.freeze({name:'黑色',hex:'#000000'}),
+  Object.freeze({name:'红色',hex:'#ff0000'}),Object.freeze({name:'绿色',hex:'#00ff00'}),
+  Object.freeze({name:'蓝色',hex:'#0000ff'}),Object.freeze({name:'灰色',hex:'#808080'})
+]);
+function screenColor(index){if(!Number.isInteger(index)||index<0||index>=SCREEN_COLORS.length)throw new Error('颜色序号无效。');return SCREEN_COLORS[index];}
+function moveScreenColor(index,delta){screenColor(index);if(delta!==-1&&delta!==1)throw new Error('切色方向无效。');return (index+delta+SCREEN_COLORS.length)%SCREEN_COLORS.length;}
+function screenKeyAction(event){
+  if(event.ctrlKey||event.metaKey||event.altKey||event.repeat||event.isComposing)return null;
+  const key=event.key;
+  if(key==='Escape')return {type:'finish'};
+  if(key==='ArrowRight')return {type:'move',delta:1};
+  if(key==='ArrowLeft')return {type:'move',delta:-1};
+  if(key==='h'||key==='H')return {type:'controls'};
+  if(/^[1-6]$/.test(key))return {type:'select',index:Number(key)-1};
+  if(key===' '&&!event.onButton)return {type:'move',delta:1};
+  return null;
+}
+</script>
+<script id="screen-check-ui">
+const el=id=>document.getElementById(id),baseTitle=document.title;
+let selected=0,active=false,controlsVisible=true;
+const colorButtons=[];
+function selectColor(index){
+  const color=screenColor(index);selected=index;
+  colorButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  el('selection').textContent='当前选择：'+color.name;
+  el('screen').style.backgroundColor=color.hex;
+  const description=color.name+' · '+(index+1)+' / '+SCREEN_COLORS.length+' · '+color.hex.toUpperCase();
+  el('color-label').textContent=description;el('announcement').textContent=description;
+  el('screen').setAttribute('aria-label','屏幕纯色检查：'+description);
+  if(active)document.title=color.name+' · 屏幕纯色检查';
+}
+function setControls(visible){controlsVisible=visible;el('controls').hidden=!visible;if(!visible)el('screen').focus();}
+function startCheck(){active=true;el('screen').hidden=false;el('main').inert=true;document.body.classList.add('checking');setControls(true);selectColor(selected);el('screen').focus();}
+function finishCheck(){if(!active)return;active=false;el('screen').hidden=true;el('main').inert=false;document.body.classList.remove('checking');document.title=baseTitle;el('status').textContent='检查已结束，可选择颜色再次进入。';el('start').focus();}
+SCREEN_COLORS.forEach((color,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='choice';button.setAttribute('aria-label','选择'+color.name);
+  const swatch=document.createElement('span');swatch.className='swatch';swatch.style.backgroundColor=color.hex;swatch.setAttribute('aria-hidden','true');
+  const name=document.createElement('span');name.textContent=color.name;
+  const hex=document.createElement('span');hex.className='hex';hex.textContent=color.hex.toUpperCase();
+  button.append(swatch,name,hex);button.addEventListener('click',()=>selectColor(index));colorButtons.push(button);el('palette').append(button);
+});
+el('start').addEventListener('click',startCheck);
+el('previous').addEventListener('click',()=>selectColor(moveScreenColor(selected,-1)));
+el('next').addEventListener('click',()=>selectColor(moveScreenColor(selected,1)));
+el('hide').addEventListener('click',()=>setControls(false));el('finish').addEventListener('click',finishCheck);
+el('screen').addEventListener('click',event=>{if(event.target===el('screen'))setControls(!controlsVisible);});
+document.addEventListener('keydown',event=>{
+  if(!active)return;
+  if(event.key==='Tab'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
+    event.preventDefault();
+    if(!controlsVisible){setControls(true);el('previous').focus();return;}
+    const buttons=['previous','next','hide','finish'].map(el),index=buttons.indexOf(document.activeElement),delta=event.shiftKey?-1:1;
+    buttons[index<0?(event.shiftKey?buttons.length-1:0):(index+delta+buttons.length)%buttons.length].focus();return;
+  }
+  const action=screenKeyAction({key:event.key,ctrlKey:event.ctrlKey,metaKey:event.metaKey,altKey:event.altKey,repeat:event.repeat,isComposing:event.isComposing,onButton:event.target?.tagName==='BUTTON'});
+  if(!action)return;
+  event.preventDefault();
+  if(action.type==='finish')finishCheck();
+  else if(action.type==='controls')setControls(!controlsVisible);
+  else if(action.type==='move')selectColor(moveScreenColor(selected,action.delta));
+  else selectColor(action.index);
+});
+window.addEventListener('pagehide',finishCheck);
+selectColor(0);
+</script>
+</body></html>

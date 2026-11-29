@@ -44,6 +44,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 032 | [网址二维码 / Link QR](./link-qr.html) | 将完整网址本地转为二维码，方便手机扫码或保存 PNG 分享 | 2026-11-26 |
 | 033 | [长图拼接器 / Image Join](./image-join.html) | 将多张截图按顺序等比例横向或纵向拼接，预览并下载 PNG | 2026-11-27 |
 | 034 | [分段倒计时器 / Stage Timer](./stage-timer.html) | 按顺序控制汇报或任务各阶段时长，支持暂停、继续和后台进度校正 | 2026-11-28 |
+| 035 | [屏幕纯色检查器 / Screen Check](./screen-check.html) | 用六色纯背景人工查看固定亮点、暗点或色块，支持隐藏控制条 | 2026-11-29 |
+
+## 035 · 屏幕纯色检查器
+
+**[打开屏幕纯色检查器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/screen-check.html)**
+
+选择起始颜色，点击“进入纯色检查”，逐种颜色人工查看屏幕上的固定亮点、暗点或色块。点击“隐藏控制条”可让背景干净覆盖网页；轻触背景或按 H 调出控制，再用“结束检查”返回。
+
+- 固定顺序：白色 `#FFFFFF`、黑色 `#000000`、红色 `#FF0000`、绿色 `#00FF00`、蓝色 `#0000FF`、灰色 `#808080`。上一色、下一色首尾循环，只手动切换，不自动循环或闪烁。
+- 键盘：左右方向键切色，焦点在背景时空格切到下一色；1–6 直接选色，H 显示或隐藏控制条，Esc 结束。忽略长按重复及 Ctrl、Alt、Command 组合，保留浏览器快捷键。按钮仍可用 Tab 与空格操作。
+- 手机：轻触纯色背景切换控制条显隐，再用按钮切色或结束。控制条隐藏后不留可见按钮；需要观察它原先覆盖的位置时，可先隐藏再检查。
+- 检查期间焦点留在对话框内，背景页面不可操作；结束后恢复滚动、网页标题与起始按钮焦点。离开页面会结束检查。同一页面再次进入时保留所选颜色，刷新后恢复白色。
+- 覆盖范围是**当前网页可视区域**，浏览器工具栏和系统界面不在范围内；可自行把浏览器切换为全屏。本工具不自动识别或修复像素，不测量色准，也不出具硬件检测结论。
+- 无注册、外部依赖、摄像头、设备信息读取或网络请求，不保存检查记录。下载本页后可离线使用。
 
 ## 034 · 分段倒计时器
 
@@ -584,7 +598,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 或 `stage-timer.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 或 `screen-check.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -621,6 +635,8 @@ node --test test-*.mjs
 长图拼接器覆盖横纵比例、顺序和间隔、字节与像素边界、读取失败释放、300 组尺寸连续性核对，以及旧 PNG 导出隔离、列表调整和读取中清空。
 
 分段倒计时器覆盖阶段格式和时长边界、Unicode 名称、准确切换、回调延迟、暂停与时钟倒退，并验证 400 组时间线、旧回调隔离和后台返回校正。
+
+屏幕纯色检查器覆盖六色数值、切换首尾循环、键盘组合与长按隔离、控制条显隐、焦点约束和恢复，以及离开页面结束检查。
 
 ## 每日制作原则
 
