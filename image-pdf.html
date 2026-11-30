@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="本地把图片按顺序转成 PDF，每图一页，支持调整顺序和自动横竖 A4 页面。"><title>图片转 PDF / Image PDF · Daily Useful Tools</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#243b31;font:16px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1120px;margin:auto;padding:24px 28px}nav{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #d5dbcf;padding-bottom:20px}a{color:inherit;text-underline-offset:4px}.brand{font-weight:750}h1{font-size:clamp(34px,6vw,54px);line-height:1.2;letter-spacing:-.035em;margin:40px 0 16px}p{color:#526258}.intro{max-width:680px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:30px 0}.panel{background:#fffef9;border:1px solid #d5dbcf;border-radius:16px;padding:24px;min-width:0}h2{font-size:22px;margin:0 0 16px}label{display:block;font-size:14px;font-weight:650;margin:16px 0 6px}input,select,button,.download{font:inherit;min-height:44px;border:1px solid #b7c2b3;border-radius:8px}input,select{width:100%;padding:10px;background:#fff;color:inherit}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#243b31 50%),linear-gradient(135deg,#243b31 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}button,.download{padding:9px 15px;background:#fffef9;color:inherit;cursor:pointer}button.primary,.download{background:#243b31;color:white;border-color:#243b31}.download{display:inline-block;text-decoration:none}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a64526;outline-offset:3px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:14px;color:#526258;margin:8px 0}.status{min-height:28px;color:#a64526;overflow-wrap:anywhere}ol{padding:0;list-style:none}.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-top:1px solid #d5dbcf;padding:14px 0}.thumb{width:64px;height:64px;object-fit:contain;background:white;border:1px solid #d5dbcf}.name{overflow-wrap:anywhere;font-size:14px}.item .row{gap:6px;margin:6px 0 0}.item button{font-size:14px;padding:6px 10px}#preview{display:block;width:auto;max-width:100%;height:auto;max-height:620px;object-fit:contain;object-position:top;margin:18px auto;border:1px solid #d5dbcf}#empty{padding:70px 16px;text-align:center;border:1px dashed #b7c2b3;border-radius:12px}footer{border-top:1px solid #d5dbcf;margin-top:30px;padding:20px 0;font-size:14px;color:#526258}[hidden]{display:none!important}@media(max-width:720px){main{padding:18px}.layout{grid-template-columns:1fr}.panel{padding:18px}nav{font-size:14px}h1{margin-top:30px}}
+
+.checkbox{display:flex;gap:10px;align-items:center}.checkbox input{width:20px;min-height:20px;height:20px}.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}figure{margin:0;min-width:0}figure canvas{display:block;width:100%;height:auto;border:1px solid #d5dbcf;background:white}figcaption{font-size:14px;color:#526258;margin-top:6px}
+</style></head>
+<body><main><nav><a class="brand" href="./index.html">Daily Useful Tools</a><a href="https://github.com/zhongwilliam51-crypto/daily-useful-tools">GitHub</a></nav>
+<h1>把几张图片，交成一份 PDF。</h1><p class="intro">截图、照片或步骤说明，每张图片独立一页。按顺序整理成 PDF，方便提交或分享，图片只在当前页面处理。</p>
+<div class="layout"><section class="panel"><h2>选择并排列图片</h2>
+<label for="files">选择图片（替换当前列表）</label><input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<p class="hint">1–8 张 PNG、JPEG 或静态 WebP。单张最多 10 MiB / 1,600 万像素，整组最多 40 MiB / 2,400 万像素。</p>
+<div class="row"><button id="example" type="button">试用示例</button><button id="clear" type="button">清空</button></div><ol id="images" aria-label="图片顺序"></ol>
+<label class="checkbox"><input id="auto" type="checkbox" checked>每页自动选择横向或纵向 A4</label>
+<p class="hint">取消勾选后全部为纵向 A4。每边留白 12.7 mm，图片居中、等比例放入，不裁剪。</p>
+<div class="row"><button id="generate" class="primary" type="button" disabled>生成 PDF</button></div>
+</section><section class="panel"><h2>页面预览与下载</h2><p id="status" class="status" role="status" aria-live="polite">选择图片，或先试用示例。</p><div id="empty">生成后在这里查看页面安排</div><p id="details" class="hint"></p><a id="download" class="download" download="images.pdf" hidden>下载 PDF</a><div id="pages" class="pages" aria-label="PDF 页面预览"></div>
+<p class="hint">最长边最多保留 1,600 px，白底转为有损 JPEG 后写入 PDF。请核对细小文字；不生成可搜索文字或 OCR，动画只保留静态画面。</p></section></div>
+<footer>无注册、无依赖，不上传或保存图片。修改图片顺序或页面方向后需要重新生成；刷新或清空丢弃当前图片。下载本页后可离线使用。</footer></main>
+<script id="image-pdf-core">const PDF_LIMITS=Object.freeze({count:8,file:10*1024*1024,bytes:40*1024*1024,singlePixels:16000000,sourcePixels:24000000,edge:1600});
+function validatePdfFiles(files){
+  if(!Array.isArray(files)||files.length<1||files.length>8)throw new Error('请选择 1–8 张图片。');
+  let bytes=0;
+  for(const file of files){
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('只接受 PNG、JPEG 或 WebP 图片。');
+    if(!Number.isSafeInteger(file.size)||file.size<1||file.size>PDF_LIMITS.file)throw new Error('单张文件须大于 0 且不超过 10 MiB。');bytes+=file.size;
+  }
+  if(bytes>PDF_LIMITS.bytes)throw new Error('整组文件不能超过 40 MiB。');
+}
+async function loadPdfImages(files,decode){
+  validatePdfFiles(files);const result=[];let pixels=0;
+  try{
+    for(const file of files){
+      const bitmap=await decode(file);result.push({name:file.name,bitmap,width:bitmap.width,height:bitmap.height});
+      const {width,height}=bitmap;
+      if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>PDF_LIMITS.singlePixels)throw new Error('单张图片尺寸无效或超过 1,600 万像素。');
+      pixels+=width*height;if(pixels>PDF_LIMITS.sourcePixels)throw new Error('整组图片不能超过 2,400 万像素。');
+    }
+    return result;
+  }catch(error){for(const image of result)image.bitmap.close();throw error;}
+}
+function pdfRasterSize(width,height){
+  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>PDF_LIMITS.singlePixels)throw new Error('图片尺寸无效。');
+  const ratio=Math.min(1,PDF_LIMITS.edge/Math.max(width,height));
+  return {width:Math.max(1,Math.round(width*ratio)),height:Math.max(1,Math.round(height*ratio))};
+}
+async function rasterizePdfImage(image,makeCanvas){
+  const size=pdfRasterSize(image.width,image.height),canvas=makeCanvas();canvas.width=size.width;canvas.height=size.height;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('浏览器无法创建 Canvas。');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,size.width,size.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(image.bitmap,0,0,size.width,size.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.9));
+  if(!blob||blob.type!=='image/jpeg')throw new Error('图片转 JPEG 失败，请缩小图片后重试。');
+  return {...size,data:new Uint8Array(await blob.arrayBuffer())};
+}
+function pdfPageLayout(width,height,auto){
+  if(typeof auto!=='boolean'||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>1600||height>1600)throw new Error('页面设置无效。');
+  const landscape=auto&&width>height,pageWidth=landscape?841.89:595.28,pageHeight=landscape?595.28:841.89;
+  const scale=Math.min((pageWidth-72)/width,(pageHeight-72)/height),drawWidth=width*scale,drawHeight=height*scale;
+  return {pageWidth,pageHeight,width:drawWidth,height:drawHeight,x:(pageWidth-drawWidth)/2,y:(pageHeight-drawHeight)/2,landscape};
+}
+function buildImagePdf(rasters,auto){
+  if(!Array.isArray(rasters)||rasters.length<1||rasters.length>8||typeof auto!=='boolean')throw new Error('PDF 图片或页面设置无效。');
+  let sourceBytes=0;
+  for(const raster of rasters){
+    pdfPageLayout(raster.width,raster.height,auto);
+    const data=raster.data;
+    if(!ArrayBuffer.isView(data)||data.BYTES_PER_ELEMENT!==1||data.length<4||data[0]!==255||data[1]!==216||data[data.length-2]!==255||data[data.length-1]!==217)throw new Error('JPEG 编码数据无效。');
+    sourceBytes+=data.length;
+  }
+  if(sourceBytes>PDF_LIMITS.bytes)throw new Error('PDF 图片数据超过 40 MiB。');
+  const encoder=new TextEncoder(),parts=[],offsets=[0];let length=0;
+  const add=part=>{const bytes=typeof part==='string'?encoder.encode(part):part;parts.push(bytes);length+=bytes.length;};
+  add(new Uint8Array([...encoder.encode('%PDF-1.4\n%'),226,227,207,211,10]));
+  function object(id,body){offsets[id]=length;add(id+' 0 obj\n');add(body);add('\nendobj\n');}
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Kids ['+rasters.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+rasters.length+' >>');
+  const layouts=[];const number=n=>String(Math.round(n*1000)/1000);
+  rasters.forEach((raster,i)=>{
+    const page=3+3*i,image=page+1,content=page+2,layout=pdfPageLayout(raster.width,raster.height,auto);layouts.push(layout);
+    object(page,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+layout.pageWidth+' '+layout.pageHeight+'] /Resources << /XObject << /Im0 '+image+' 0 R >> >> /Contents '+content+' 0 R >>');
+    offsets[image]=length;add(image+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+raster.width+' /Height '+raster.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+raster.data.length+' >>\nstream\n');add(raster.data);add('\nendstream\nendobj\n');
+    const commands='q\n'+[layout.width,0,0,layout.height,layout.x,layout.y].map(number).join(' ')+' cm\n/Im0 Do\nQ\n';
+    object(content,'<< /Length '+encoder.encode(commands).length+' >>\nstream\n'+commands+'endstream');
+  });
+  const xref=length,count=2+3*rasters.length;
+  add('xref\n0 '+(count+1)+'\n0000000000 65535 f \n');
+  for(let id=1;id<=count;id++)add(String(offsets[id]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<< /Size '+(count+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  if(length>PDF_LIMITS.bytes)throw new Error('输出 PDF 超过 40 MiB。');
+  const bytes=new Uint8Array(length);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}
+  return {bytes,layouts};
+}
+</script><script id="image-pdf-ui">const el=id=>document.getElementById(id);
+let images=[],loadVersion=0,outputVersion=0,outputURL='',loading=false;
+function message(text){el('status').textContent=text;}
+function release(list){for(const image of list)image.bitmap.close();}
+function invalidate(){outputVersion++;if(outputURL)URL.revokeObjectURL(outputURL);outputURL='';el('download').hidden=true;el('download').removeAttribute('href');el('pages').replaceChildren();el('details').textContent='';el('empty').hidden=false;el('generate').disabled=loading||images.length<1;}
+function setLoading(value){loading=value;el('files').disabled=value;el('example').disabled=value;el('generate').disabled=value||images.length<1;}
+function renderList(){
+  el('images').replaceChildren();
+  images.forEach((image,index)=>{
+    const item=document.createElement('li');item.className='item';
+    const thumb=document.createElement('canvas');thumb.className='thumb';thumb.width=64;thumb.height=64;const ctx=thumb.getContext('2d'),ratio=Math.min(64/image.width,64/image.height);if(ctx)ctx.drawImage(image.bitmap,0,0,image.width*ratio,image.height*ratio);
+    thumb.setAttribute('aria-label','图片 '+(index+1)+' 缩略图');
+    const content=document.createElement('div'),name=document.createElement('div');name.className='name';name.textContent=(index+1)+'. '+image.name+' · '+image.width+' × '+image.height;
+    const controls=document.createElement('div');controls.className='row';
+    for(const [label,delta] of [['前移',-1],['后移',1],['移除',0]]){
+      const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',label+'第 '+(index+1)+' 张图片');button.disabled=delta===-1&&index===0||delta===1&&index===images.length-1;
+      button.addEventListener('click',()=>{invalidate();if(delta===0){image.bitmap.close();images.splice(index,1);}else [images[index],images[index+delta]]=[images[index+delta],images[index]];renderList();el('generate').disabled=loading||images.length<1;message('图片安排已更新，请重新生成。');});controls.append(button);
+    }
+    content.append(name,controls);item.append(thumb,content);el('images').append(item);
+  });
+}
+async function choose(files){
+  const version=++loadVersion;invalidate();release(images);images=[];renderList();setLoading(true);message('正在本地读取图片…');
+  try{if(typeof createImageBitmap!=='function')throw new Error('浏览器不支持图片解码，请使用新版浏览器。');const loaded=await loadPdfImages(files,file=>createImageBitmap(file));if(version!==loadVersion){release(loaded);return;}images=loaded;renderList();message('已读取 '+images.length+' 张图片，核对顺序后生成。');}
+  catch(error){if(version===loadVersion)message('读取失败：'+error.message);}
+  finally{if(version===loadVersion)setLoading(false);}
+}
+function showPages(snapshot,layouts){
+  layouts.forEach((layout,index)=>{
+    const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption'),scale=240/layout.pageWidth;
+    canvas.width=240;canvas.height=Math.round(layout.pageHeight*scale);const ctx=canvas.getContext('2d');if(!ctx)throw new Error('无法预览页面。');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(snapshot[index].bitmap,layout.x*scale,(layout.pageHeight-layout.y-layout.height)*scale,layout.width*scale,layout.height*scale);canvas.setAttribute('aria-label','第 '+(index+1)+' 页预览');caption.textContent='第 '+(index+1)+' 页 · '+(layout.landscape?'横向':'纵向')+' A4';figure.append(canvas,caption);el('pages').append(figure);
+  });
+}
+el('files').addEventListener('change',()=>{const files=Array.from(el('files').files);el('files').value='';choose(files);});
+el('clear').addEventListener('click',()=>{loadVersion++;release(images);images=[];setLoading(false);invalidate();renderList();el('files').value='';message('已清空图片与 PDF。');});
+el('auto').addEventListener('input',()=>{invalidate();message('页面方向已修改，请重新生成。');});
+el('generate').addEventListener('click',async()=>{
+  invalidate();const version=outputVersion,snapshot=images.slice(),auto=el('auto').checked;el('generate').disabled=true;message('正在本地生成 PDF…');
+  try{
+    const rasters=[];
+    for(const image of snapshot){if(version!==outputVersion)return;rasters.push(await rasterizePdfImage(image,()=>document.createElement('canvas')));}
+    if(version!==outputVersion)return;
+    const pdf=buildImagePdf(rasters,auto);showPages(snapshot,pdf.layouts);const blob=new Blob([pdf.bytes],{type:'application/pdf'});outputURL=URL.createObjectURL(blob);el('download').href=outputURL;el('download').hidden=false;el('empty').hidden=true;el('details').textContent=snapshot.length+' 页 · '+(blob.size/1024).toFixed(1)+' KiB · 每图一页';message('PDF 已生成，核对页面安排后下载。');
+  }catch(error){if(version===outputVersion){invalidate();message('生成失败：'+error.message);}}
+  finally{if(version===outputVersion)el('generate').disabled=loading||images.length<1;}
+});
+el('example').addEventListener('click',async()=>{
+  const version=++loadVersion;setLoading(true);invalidate();message('正在准备示例…');
+  try{
+    const files=[];
+    for(const [index,width,height,color,title,lines] of [[1,450,640,'#e2eadb','周末活动安排',['09:00  集合出发','10:00  河边散步','12:00  午餐休息']],[2,720,420,'#f0d9c7','出门物品清单',['水杯、相机和充电宝','帽子、纸巾和雨伞']]]){
+      const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');if(!ctx)throw new Error('浏览器无法创建 Canvas。');ctx.fillStyle=color;ctx.fillRect(0,0,width,height);ctx.fillStyle='#243b31';ctx.font='bold 30px sans-serif';ctx.fillText(title,30,70);ctx.font='22px sans-serif';lines.forEach((line,i)=>ctx.fillText(line,30,130+i*48));const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('示例生成失败。');files.push(new File([blob],'示例-'+index+'.png',{type:'image/png'}));
+    }
+    if(version===loadVersion)await choose(files);
+  }catch(error){if(version===loadVersion){setLoading(false);message(error.message);}}
+});
+window.addEventListener('pagehide',()=>{loadVersion++;release(images);images=[];setLoading(false);invalidate();renderList();message('当前图片已释放，请重新选择。');});
+</script></body></html>

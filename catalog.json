@@ -348,5 +348,15 @@
     "path": "screen-check.html",
     "category": "日常设备",
     "test": "node --test test-screen-check.mjs"
+  },
+  {
+    "id": 36,
+    "date": "2026-11-30",
+    "slug": "image-pdf",
+    "title": "图片转 PDF / Image PDF",
+    "problem": "提交截图或照片材料时，需要按顺序整理成每图一页、方便发送的 PDF 文件",
+    "path": "image-pdf.html",
+    "category": "日常文件",
+    "test": "node --test test-image-pdf.mjs"
   }
 ]

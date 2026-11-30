@@ -45,6 +45,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 033 | [长图拼接器 / Image Join](./image-join.html) | 将多张截图按顺序等比例横向或纵向拼接，预览并下载 PNG | 2026-11-27 |
 | 034 | [分段倒计时器 / Stage Timer](./stage-timer.html) | 按顺序控制汇报或任务各阶段时长，支持暂停、继续和后台进度校正 | 2026-11-28 |
 | 035 | [屏幕纯色检查器 / Screen Check](./screen-check.html) | 用六色纯背景人工查看固定亮点、暗点或色块，支持隐藏控制条 | 2026-11-29 |
+| 036 | [图片转 PDF / Image PDF](./image-pdf.html) | 将截图或照片按顺序转为每图一页的 PDF，支持自动横竖 A4 页面 | 2026-11-30 |
+
+## 036 · 图片转 PDF
+
+**[打开图片转 PDF](https://zhongwilliam51-crypto.github.io/daily-useful-tools/image-pdf.html)**
+
+选择 1–8 张图片，用“前移”“后移”调整顺序，点击“生成 PDF”。核对页面安排后下载 `images.pdf`，每张图片对应一页。也可以先“试用示例”；重新选择文件会替换整组图片。
+
+- 支持浏览器可解码的 PNG、JPEG 和静态 WebP，不接受 GIF、SVG 或 PDF。单张最多 10 MiB、1,600 万像素，整组最多 40 MiB、2,400 万像素；失败会释放已解码位图。需要支持 `createImageBitmap` 和 Canvas 的浏览器。
+- A4 页面默认逐页自动横竖：宽大于高的图片使用横向，其他使用纵向。取消勾选后全部纵向。每边留白 36 pt（12.7 mm），图片等比例居中放入，不裁剪。
+- 图片最长边缩至最多 1,600 px，较小图片不放大像素尺寸；极窄边至少保留 1 px。透明区域合成白色，以质量 0.9 的有损 JPEG 写入 PDF。页面放置时会按纸张可用区域缩放；细小文字和压缩效果请在下载后核对。
+- 生成静态 PDF 1.4，每页一个 RGB JPEG 图像。图片中的文字仍是像素，不生成 OCR、可搜索文字或可编辑表单；不保留动画，不把原文件名写入 PDF。实现参考 [Adobe 发布的 PDF 规范](https://opensource.adobe.com/dc-acrobat-sdk-docs/standards/pdfstandards/pdf/PDF32000_2008.pdf)。输出最多 40 MiB，无法导出时明确提示。
+- 修改方向、顺序、移除或清空图片立即丢弃旧结果，生成期间过期的异步编码不会启用旧下载。页面预览用于核对放置顺序，提交前请用 PDF 阅读器打开实际文件。
+- 无注册、外部依赖或网络请求，不上传、不保存图片；清空、刷新或离开页面会释放当前图片。下载本页后可离线使用。
 
 ## 035 · 屏幕纯色检查器
 
@@ -598,7 +612,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 或 `screen-check.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 或 `image-pdf.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -637,6 +651,8 @@ node --test test-*.mjs
 分段倒计时器覆盖阶段格式和时长边界、Unicode 名称、准确切换、回调延迟、暂停与时钟倒退，并验证 400 组时间线、旧回调隔离和后台返回校正。
 
 屏幕纯色检查器覆盖六色数值、切换首尾循环、键盘组合与长按隔离、控制条显隐、焦点约束和恢复，以及离开页面结束检查。
+
+图片转 PDF 覆盖文件和像素上限、白底 JPEG 编码、400 组居中布局、PDF 交叉引用字节偏移和流长度、页序与输出边界，并验证旧导出隔离、失败处理及读取中清空。
 
 ## 每日制作原则
 
