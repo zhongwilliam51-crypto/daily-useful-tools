@@ -358,5 +358,15 @@
     "path": "image-pdf.html",
     "category": "日常文件",
     "test": "node --test test-image-pdf.mjs"
+  },
+  {
+    "id": 37,
+    "date": "2026-12-01",
+    "slug": "image-watermark",
+    "title": "图片用途水印 / Image Watermark",
+    "problem": "提交或分享图片前，需要把指定用途写在图片上并导出可见文字水印",
+    "path": "image-watermark.html",
+    "category": "日常图片",
+    "test": "node --test test-image-watermark.mjs"
   }
 ]

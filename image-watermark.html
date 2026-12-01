@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="本地为图片添加重复的用途文字水印，调整颜色、大小和深浅后导出 PNG。"><title>图片用途水印 / Image Watermark · Daily Useful Tools</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#243b31;font:16px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1120px;margin:auto;padding:24px 28px}nav{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #d5dbcf;padding-bottom:20px}a{color:inherit;text-underline-offset:4px}.brand{font-weight:750}h1{font-size:clamp(34px,6vw,54px);line-height:1.2;letter-spacing:-.035em;margin:40px 0 16px}p{color:#526258}.intro{max-width:680px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:30px 0}.panel{background:#fffef9;border:1px solid #d5dbcf;border-radius:16px;padding:24px;min-width:0}h2{font-size:22px;margin:0 0 16px}label{display:block;font-size:14px;font-weight:650;margin:16px 0 6px}input,select,button,.download{font:inherit;min-height:44px;border:1px solid #b7c2b3;border-radius:8px}input,select{width:100%;padding:10px;background:#fff;color:inherit}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#243b31 50%),linear-gradient(135deg,#243b31 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}button,.download{padding:9px 15px;background:#fffef9;color:inherit;cursor:pointer}button.primary,.download{background:#243b31;color:white;border-color:#243b31}.download{display:inline-block;text-decoration:none}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a64526;outline-offset:3px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:14px;color:#526258;margin:8px 0}.status{min-height:28px;color:#a64526;overflow-wrap:anywhere}ol{padding:0;list-style:none}.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-top:1px solid #d5dbcf;padding:14px 0}.thumb{width:64px;height:64px;object-fit:contain;background:white;border:1px solid #d5dbcf}.name{overflow-wrap:anywhere;font-size:14px}.item .row{gap:6px;margin:6px 0 0}.item button{font-size:14px;padding:6px 10px}#preview{display:block;width:auto;max-width:100%;height:auto;max-height:620px;object-fit:contain;object-position:top;margin:18px auto;border:1px solid #d5dbcf}#empty{padding:70px 16px;text-align:center;border:1px dashed #b7c2b3;border-radius:12px}footer{border-top:1px solid #d5dbcf;margin-top:30px;padding:20px 0;font-size:14px;color:#526258}[hidden]{display:none!important}@media(max-width:720px){main{padding:18px}.layout{grid-template-columns:1fr}.panel{padding:18px}nav{font-size:14px}h1{margin-top:30px}}
+</style></head><body><main>
+<nav><a class="brand" href="./index.html">Daily Useful Tools</a><a href="https://github.com/zhongwilliam51-crypto/daily-useful-tools">GitHub</a></nav>
+<h1>分享前，把用途写在图片上。</h1><p class="intro">给准备提交的图片加上“仅供某用途使用”等文字。重复斜向水印，调整好深浅后，保存一份合成后的图片。</p>
+<div class="layout"><section class="panel"><h2>图片与水印</h2><label for="file">选择一张图片</label><input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="hint">PNG、JPEG 或静态 WebP；最多 10 MiB / 2,000 万像素。输出最长边最多 2,400 px，不放大原图，缩小后短边须至少 100 px。</p><p id="source" class="hint">尚未选择图片</p><div class="row"><button id="example" type="button">试用示例</button><button id="clear" type="button">清空图片</button></div>
+<label for="text">水印文字</label><input id="text" type="text" maxlength="120" value="仅供本次提交使用" autocomplete="off"><p class="hint">1–40 字，单行。文字过长、图片过小时会提示缩短文字。</p>
+<div class="fields"><div><label for="color">颜色</label><select id="color"><option value="red">深红</option><option value="gray">深灰</option></select></div><div><label for="size">文字大小</label><select id="size"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></div></div>
+<label for="opacity">水印深浅：<span id="opacity-label">35%</span></label><input id="opacity" type="range" min="20" max="80" step="1" value="35"><p class="hint">数值越高，水印越深。文字较长时会适当缩小以便完整显示。</p><div class="row"><button id="generate" class="primary" type="button" disabled>生成水印图</button></div>
+</section><section class="panel"><h2>预览与下载</h2><p id="status" class="status" role="status" aria-live="polite">选择图片，或先试用示例。</p><div id="empty">生成后在这里核对水印与原图</div><canvas id="preview" width="1" height="1" hidden aria-label="合成水印图片预览"></canvas><p id="details" class="hint"></p><a id="download" class="download" download="watermarked.png" hidden>下载 PNG</a><p class="hint">水印只作可见的用途说明，不遮盖原图信息。分享前请核对用途文字和原图是否清晰；透明部分会合成为白色。</p></section></div>
+<footer>图片只在本页处理，不上传、不保存历史。修改文字或设置后需重新生成。导出的 PNG 可能比原 JPEG 大；下载本页后可离线使用。</footer></main>
+<script id="image-watermark-core">function watermarkSize(width,height){
+  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<100||height<100||width*height>20000000)throw new Error('原图两边须至少 100 px，且不超过 2,000 万像素。');
+  const ratio=Math.min(1,2400/Math.max(width,height)),size={width:Math.round(width*ratio),height:Math.round(height*ratio)};
+  if(Math.min(size.width,size.height)<100)throw new Error('图片比例过长，缩小后的短边不足 100 px。');
+  return size;
+}
+function watermarkSettings(text,color,size,opacity){
+  if(typeof text!=='string'||text.length>120)throw new Error('水印原文不能超过 120 个码元。');
+  text=text.trim();
+  if(!text||Array.from(text).length>40||/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(text)||/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/u.test(text))throw new Error('水印须为 1–40 字的单行文字，不能含控制字符。');
+  const colors={red:'#b62720',gray:'#35463d'},sizes={small:0.04,medium:0.055,large:0.075};
+  if(!Object.hasOwn(colors,color)||!Object.hasOwn(sizes,size))throw new Error('水印颜色或大小无效。');
+  if(!/^\d{2}$/.test(String(opacity))||Number(opacity)<20||Number(opacity)>80)throw new Error('水印深浅须为 20–80 的整数。');
+  return {text,color:colors[color],ratio:sizes[size],alpha:Number(opacity)/100};
+}
+async function loadWatermarkImage(file,decode){
+  if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('请选择 PNG、JPEG 或 WebP 图片。');
+  if(!Number.isSafeInteger(file.size)||file.size<1||file.size>10*1024*1024)throw new Error('文件须大于 0 且不超过 10 MiB。');
+  const bitmap=await decode(file);
+  try{watermarkSize(bitmap.width,bitmap.height);return {bitmap,width:bitmap.width,height:bitmap.height,name:file.name};}
+  catch(error){bitmap.close();throw error;}
+}
+function paintWatermark(canvas,image,settings){
+  const output=watermarkSize(image.width,image.height);canvas.width=output.width;canvas.height=output.height;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('浏览器无法创建 Canvas。');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,output.width,output.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(image.bitmap,0,0,output.width,output.height);
+  const short=Math.min(output.width,output.height),maxWidth=short*0.8;
+  let fontSize=Math.max(12,Math.round(short*settings.ratio)),textWidth;
+  do{
+    ctx.font='600 '+fontSize+'px sans-serif';textWidth=ctx.measureText(settings.text).width;
+    if(!Number.isFinite(textWidth)||textWidth<=0)throw new Error('浏览器无法测量水印文字。');
+    if(textWidth<=maxWidth)break;
+    fontSize=Math.min(fontSize-1,Math.floor(fontSize*maxWidth/textWidth));
+  }while(fontSize>=10);
+  if(fontSize<10)throw new Error('水印文字较长，请缩短文字或使用较大的图片。');
+  const dx=Math.ceil(Math.max(textWidth+fontSize*3,fontSize*10)),dy=fontSize*4,radius=Math.hypot(output.width,output.height)/2,cols=Math.ceil(radius/dx)+1,rows=Math.ceil(radius/dy);let count=0;
+  ctx.save();
+  try{
+    ctx.translate(output.width/2,output.height/2);ctx.rotate(-Math.PI/6);ctx.globalAlpha=settings.alpha;ctx.fillStyle=settings.color;ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let row=-rows;row<=rows;row++)for(let col=-cols;col<=cols;col++){ctx.fillText(settings.text,col*dx+(row%2?dx/2:0),row*dy);count++;}
+  }finally{ctx.restore();}
+  return {...output,fontSize,count};
+}
+</script><script id="image-watermark-ui">const el=id=>document.getElementById(id);
+let image=null,loadVersion=0,outputVersion=0,outputURL='',loading=false;
+function message(text){el('status').textContent=text;}
+function invalidate(){outputVersion++;if(outputURL)URL.revokeObjectURL(outputURL);outputURL='';el('download').hidden=true;el('download').removeAttribute('href');el('preview').hidden=true;el('preview').width=1;el('preview').height=1;el('details').textContent='';el('empty').hidden=false;el('generate').disabled=loading||!image;}
+function release(){if(image)image.bitmap.close();image=null;el('source').textContent='尚未选择图片';}
+function setLoading(value){loading=value;el('file').disabled=value;el('example').disabled=value;el('generate').disabled=value||!image;}
+async function choose(file){
+  const version=++loadVersion;invalidate();release();setLoading(true);message('正在本地读取图片…');
+  try{if(typeof createImageBitmap!=='function')throw new Error('浏览器不支持图片解码，请使用新版浏览器。');const loaded=await loadWatermarkImage(file,file=>createImageBitmap(file));if(version!==loadVersion){loaded.bitmap.close();return;}image=loaded;el('source').textContent=image.name+' · '+image.width+' × '+image.height+' px';message('图片已读取，填写用途后生成水印图。');}
+  catch(error){if(version===loadVersion)message('读取失败：'+error.message);}
+  finally{if(version===loadVersion)setLoading(false);}
+}
+el('file').addEventListener('change',()=>{const file=el('file').files[0];el('file').value='';choose(file);});
+el('clear').addEventListener('click',()=>{loadVersion++;release();setLoading(false);invalidate();el('file').value='';message('已清空图片与结果，水印设置保留。');});
+for(const id of ['text','color','size','opacity'])el(id).addEventListener('input',()=>{invalidate();el('opacity-label').textContent=el('opacity').value+'%';message('水印设置已修改，请重新生成。');});
+el('generate').addEventListener('click',()=>{
+  invalidate();const version=outputVersion;
+  try{
+    const settings=watermarkSettings(el('text').value,el('color').value,el('size').value,el('opacity').value),result=paintWatermark(el('preview'),image,settings);
+    el('preview').hidden=false;el('empty').hidden=true;el('details').textContent=result.width+' × '+result.height+' px · 文字 '+result.fontSize+' px · 白色底图';el('generate').disabled=true;message('正在生成 PNG…');
+    el('preview').toBlob(blob=>{
+      if(version!==outputVersion)return;el('generate').disabled=loading||!image;
+      if(!blob||blob.type!=='image/png'){message('PNG 导出失败，请缩小图片后重试。');return;}
+      try{outputURL=URL.createObjectURL(blob);el('download').href=outputURL;el('download').hidden=false;message('水印图已生成，核对后下载 PNG。');}
+      catch{message('无法准备下载，请重试。');}
+    },'image/png');
+  }catch(error){el('generate').disabled=loading||!image;message(error.message);}
+});
+el('example').addEventListener('click',async()=>{
+  const version=++loadVersion;setLoading(true);invalidate();message('正在准备示例…');
+  try{
+    const canvas=document.createElement('canvas');canvas.width=900;canvas.height=560;const ctx=canvas.getContext('2d');if(!ctx)throw new Error('浏览器无法创建 Canvas。');
+    ctx.fillStyle='#f5f3ea';ctx.fillRect(0,0,900,560);ctx.fillStyle='#e2eadb';ctx.fillRect(40,40,820,480);ctx.fillStyle='#243b31';ctx.font='bold 42px sans-serif';ctx.fillText('示例信息卡',80,130);ctx.font='28px sans-serif';ctx.fillText('活动：周末摄影交流',80,220);ctx.fillText('地点：社区活动室',80,285);ctx.fillText('备注：这是一张合成示例图片',80,350);ctx.font='22px sans-serif';ctx.fillText('请把用途水印改为自己的提交用途。',80,440);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('示例生成失败。');if(version===loadVersion)await choose(new File([blob],'示例信息卡.png',{type:'image/png'}));
+  }catch(error){if(version===loadVersion){setLoading(false);message(error.message);}}
+});
+window.addEventListener('pagehide',()=>{loadVersion++;release();setLoading(false);invalidate();message('图片已释放，请重新选择。');});
+</script></body></html>

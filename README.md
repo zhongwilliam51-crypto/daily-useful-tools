@@ -46,6 +46,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 034 | [分段倒计时器 / Stage Timer](./stage-timer.html) | 按顺序控制汇报或任务各阶段时长，支持暂停、继续和后台进度校正 | 2026-11-28 |
 | 035 | [屏幕纯色检查器 / Screen Check](./screen-check.html) | 用六色纯背景人工查看固定亮点、暗点或色块，支持隐藏控制条 | 2026-11-29 |
 | 036 | [图片转 PDF / Image PDF](./image-pdf.html) | 将截图或照片按顺序转为每图一页的 PDF，支持自动横竖 A4 页面 | 2026-11-30 |
+| 037 | [图片用途水印 / Image Watermark](./image-watermark.html) | 给图片添加重复的用途文字水印，调整颜色、大小和深浅后导出 PNG | 2026-12-01 |
+
+## 037 · 图片用途水印
+
+**[打开图片用途水印](https://zhongwilliam51-crypto.github.io/daily-useful-tools/image-watermark.html)**
+
+选择一张图片，填入“仅供某用途使用”等文字，选择颜色、大小与水印深浅，再点击“生成水印图”。核对用途文字和原图内容后下载 `watermarked.png`。可以先“试用示例”；重新选图会替换当前图片，“清空图片”保留水印设置。
+
+- 接受浏览器可解码的 PNG、JPEG 和静态 WebP，单张最多 10 MiB、2,000 万像素，原图两边均须至少 100 px。最长边缩至最多 2,400 px，不放大原图；按比例四舍五入后短边不足 100 px 会报错。浏览器解码失败或尺寸不合格会释放已读位图。
+- 水印去除首尾空白后为 1–40 个 Unicode 码点，支持中文、emoji 和普通符号；不接受内部换行、控制字符、方向控制字符及无效 Unicode。原始输入最多 120 个 UTF-16 码元，不截断内容。
+- 深红、深灰两种颜色，浅深为 20%–80% 的整数，数值越高越明显。小、中、大字号分别按输出短边的 4%、5.5%、7.5% 估算，普通字号至少 12 px。长文字会缩至短边 80% 的宽度范围；若需要小于 10 px 才能放下，会提示缩短文字。
+- 原图透明区域先合成为白色，再叠加 30 度斜向、交错重复的半透明文字。中心包含一份完整水印，边缘的重复文字可能自然裁切；导出 PNG，不保留动画。PNG 可能比原 JPEG 大，请核对小字与画面清晰度。
+- 水印是可见用途说明，**不遮盖原图敏感信息，也不保证无法被修改或去除**。需要隐藏内容时请另行遮挡后核对。修改图片、文字或设置立即撤销旧下载；异步导出失败会提示，不启用旧文件。
+- 无账号、外部依赖、网络请求或历史记录，需要支持 `createImageBitmap` 和 Canvas 的浏览器。图片只在当前页面处理，清空、刷新或离开会释放当前图片；下载本页后可离线使用。
 
 ## 036 · 图片转 PDF
 
@@ -612,7 +626,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 或 `image-pdf.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 或 `image-watermark.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -653,6 +667,8 @@ node --test test-*.mjs
 屏幕纯色检查器覆盖六色数值、切换首尾循环、键盘组合与长按隔离、控制条显隐、焦点约束和恢复，以及离开页面结束检查。
 
 图片转 PDF 覆盖文件和像素上限、白底 JPEG 编码、400 组居中布局、PDF 交叉引用字节偏移和流长度、页序与输出边界，并验证旧导出隔离、失败处理及读取中清空。
+
+图片用途水印覆盖图像尺寸与文件边界、Unicode 用途文字、白底和水印绘制顺序、长文字缩放、400 组图片比例，以及 PNG 失败、旧导出隔离和读取中清空。
 
 ## 每日制作原则
 
