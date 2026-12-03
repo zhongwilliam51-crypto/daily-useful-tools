@@ -368,5 +368,15 @@
     "path": "image-watermark.html",
     "category": "日常图片",
     "test": "node --test test-image-watermark.mjs"
+  },
+  {
+    "id": 38,
+    "date": "2026-12-03",
+    "slug": "packing-checklist",
+    "title": "打包勾选清单 / Packing Checklist",
+    "problem": "出门或旅行打包时容易漏带物品，需要逐项核对并保存尚未完成的清单进度",
+    "path": "packing-checklist.html",
+    "category": "日常出行",
+    "test": "node --test test-packing-checklist.mjs"
   }
 ]

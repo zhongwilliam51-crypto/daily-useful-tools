@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="本地把出门物品变成可勾选清单，只看未核对项，并下载或导入带勾选进度的文字文件。"><title>打包勾选清单 / Packing Checklist · Daily Useful Tools</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#243b31;font:16px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1120px;margin:auto;padding:24px 28px}nav{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #d5dbcf;padding-bottom:20px}a{color:inherit;text-underline-offset:4px}.brand{font-weight:750}h1{font-size:clamp(34px,6vw,54px);line-height:1.2;letter-spacing:-.035em;margin:40px 0 16px}p{color:#526258}.intro{max-width:680px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:30px 0}.panel{background:#fffef9;border:1px solid #d5dbcf;border-radius:16px;padding:24px;min-width:0}h2{font-size:22px;margin:0 0 16px}label{display:block;font-size:14px;font-weight:650;margin:16px 0 6px}input,select,button,.download{font:inherit;min-height:44px;border:1px solid #b7c2b3;border-radius:8px}input,select{width:100%;padding:10px;background:#fff;color:inherit}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#243b31 50%),linear-gradient(135deg,#243b31 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}button,.download{padding:9px 15px;background:#fffef9;color:inherit;cursor:pointer}button.primary,.download{background:#243b31;color:white;border-color:#243b31}.download{display:inline-block;text-decoration:none}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a64526;outline-offset:3px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:14px;color:#526258;margin:8px 0}.status{min-height:28px;color:#a64526;overflow-wrap:anywhere}ol{padding:0;list-style:none}.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-top:1px solid #d5dbcf;padding:14px 0}.thumb{width:64px;height:64px;object-fit:contain;background:white;border:1px solid #d5dbcf}.name{overflow-wrap:anywhere;font-size:14px}.item .row{gap:6px;margin:6px 0 0}.item button{font-size:14px;padding:6px 10px}#preview{display:block;width:auto;max-width:100%;height:auto;max-height:620px;object-fit:contain;object-position:top;margin:18px auto;border:1px solid #d5dbcf}#empty{padding:70px 16px;text-align:center;border:1px dashed #b7c2b3;border-radius:12px}footer{border-top:1px solid #d5dbcf;margin-top:30px;padding:20px 0;font-size:14px;color:#526258}[hidden]{display:none!important}@media(max-width:720px){main{padding:18px}.layout{grid-template-columns:1fr}.panel{padding:18px}nav{font-size:14px}h1{margin-top:30px}}
+
+textarea{font:inherit;line-height:1.8;width:100%;min-height:220px;padding:12px;border:1px solid #b7c2b3;border-radius:8px;resize:vertical;background:white;color:inherit}.check{display:flex;gap:12px;align-items:center;min-height:48px;margin:0;padding:10px 2px;cursor:pointer}.check input{flex:0 0 22px;width:22px;min-height:22px;height:22px;margin:0}.check span{overflow-wrap:anywhere;min-width:0;font-size:16px;font-weight:400}.checked span{text-decoration:line-through;color:#526258}#list{padding:0;list-style:none}#list li{border-top:1px solid #d5dbcf}progress{display:block;width:100%;height:12px;accent-color:#243b31;margin:16px 0}.summary{font-size:22px;font-weight:700;margin:0}#remaining{min-height:130px}.check:focus-within{outline:2px solid #a64526;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+</style></head><body><main>
+<nav><a class="brand" href="./index.html">Daily Useful Tools</a><a href="https://github.com/zhongwilliam51-crypto/daily-useful-tools">GitHub</a></nav>
+<h1>带齐了吗？逐项核对。</h1><p class="intro">把出门或旅行要带的东西列出来，确认一项、勾选一项。只看还没核对的物品，带着进度下次继续。</p>
+<div class="layout"><section class="panel"><h2>准备清单</h2><label for="source">每行一项物品</label><textarea id="source" rows="8" maxlength="50000" spellcheck="false">钥匙
+手机
+钱包
+充电线
+水杯
+雨伞</textarea><p class="hint">1–200 项，每项最多 100 字。空行忽略；同名物品分别保留。也可粘贴带 - [x] 或 - [ ] 标记的旧清单。</p>
+<div class="row"><button id="build" class="primary" type="button">生成清单</button><button id="example" type="button">恢复示例</button></div><label for="file">导入 .txt 或 .md 清单（替换当前内容）</label><input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"><p class="hint">UTF-8 文字文件，最多 128 KiB。编辑文字后需重新生成；勾选状态会同步为文字标记，方便保存。</p><p id="status" class="status" role="status" aria-live="polite">先生成清单，再逐项核对。</p>
+</section><section class="panel"><h2>逐项检查</h2><p id="summary" class="summary">尚未生成清单</p><progress id="progress" max="1" value="0" aria-label="清单核对进度"></progress><label class="check"><input id="filter" type="checkbox"><span>只看未勾选项</span></label><ul id="list" aria-label="物品核对清单"></ul><p id="empty" class="hint">生成后在这里勾选物品。</p>
+<div class="row"><button id="reset" type="button" disabled>重新检查</button><button id="copy" type="button" disabled>复制未勾选物品</button><a id="download" class="download" download="packing-checklist.md" hidden>下载当前进度</a></div><label for="remaining" id="remaining-label" hidden>未勾选物品（可手动复制）</label><textarea id="remaining" readonly hidden></textarea><p class="hint">“重新检查”会取消全部勾选，保留物品。下载文件可直接查看，也可下次导入恢复进度；没有自动保存。</p>
+</section></div><footer>无需注册，不上传或保存清单历史，下载本页后可离线使用。刷新会丢失当前页面进度，离开前可先下载清单。勾选仅记录你的人工核对。</footer></main>
+<script id="packing-checklist-core">function parsePacking(source){
+  if(typeof source!=='string'||source.length>50000)throw new Error('清单文字不能超过 50,000 个码元。');
+  const rows=source.split(/\r\n|\r|\n/).map((text,index)=>({text:text.trim(),line:index+1})).filter(row=>row.text);
+  if(rows.length<1||rows.length>200)throw new Error('请填写 1–200 项物品。');
+  return rows.map(row=>{
+    const match=row.text.match(/^(?:- )?\[([ xX])\](?:[ \t]+(.*))?$/),name=(match?(match[2]??''):row.text).trim();
+    if(!name||Array.from(name).length>100||/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(name)||/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/u.test(name))throw new Error('第 '+row.line+' 行物品须为 1–100 字，不能含控制字符。');
+    return {name,checked:!!match&&match[1].toLowerCase()==='x'};
+  });
+}
+function packingSummary(items){const checked=items.filter(item=>item.checked).length;return {total:items.length,checked,remaining:items.length-checked};}
+function serializePacking(items){return items.map(item=>'- ['+(item.checked?'x':' ')+'] '+item.name).join('\n')+'\n';}
+function remainingPacking(items){return items.filter(item=>!item.checked).map(item=>item.name).join('\n');}
+async function readPackingFile(file){
+  if(!file||!Number.isSafeInteger(file.size)||file.size<1||file.size>131072||!(/\.(?:txt|md)$/i.test(file.name)))throw new Error('请选择不超过 128 KiB 的 .txt 或 .md 文字文件。');
+  const bytes=await file.arrayBuffer();
+  if(bytes.byteLength!==file.size)throw new Error('文件读取不完整，请重试。');
+  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw new Error('文件不是有效 UTF-8，请另存为 UTF-8 后导入。');}
+  return {text,items:parsePacking(text)};
+}
+</script><script id="packing-checklist-ui">const el=id=>document.getElementById(id),example='钥匙\n手机\n钱包\n充电线\n水杯\n雨伞';
+let items=[],version=0,downloadURL='';
+function message(text){el('status').textContent=text;}
+function dropDownload(){if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL='';el('download').hidden=true;el('download').removeAttribute('href');}
+function clearCopy(){el('remaining').value='';el('remaining').hidden=true;el('remaining-label').hidden=true;}
+function clearView(text){version++;items=[];dropDownload();clearCopy();el('list').replaceChildren();el('summary').textContent='尚未生成清单';el('progress').max=1;el('progress').value=0;el('reset').disabled=true;el('copy').disabled=true;el('empty').hidden=false;el('empty').textContent='生成后在这里勾选物品。';if(text)message(text);}
+function render(){
+  clearCopy();const count=packingSummary(items);el('summary').textContent='已勾选 '+count.checked+' / '+count.total+' 项 · 待核对 '+count.remaining+' 项';el('progress').max=count.total;el('progress').value=count.checked;
+  el('list').replaceChildren();
+  items.forEach((item,index)=>{
+    const row=document.createElement('li');row.hidden=el('filter').checked&&item.checked;
+    const label=document.createElement('label');label.className='check'+(item.checked?' checked':'');const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.id='packing-item-'+index;checkbox.checked=item.checked;checkbox.setAttribute('aria-label','第 '+(index+1)+' 项：'+item.name);const text=document.createElement('span');text.textContent=item.name;
+    checkbox.addEventListener('change',()=>{item.checked=checkbox.checked;version++;el('source').value=serializePacking(items);render();let focusIndex=index;if(el('filter').checked){focusIndex=items.findIndex((entry,i)=>i>index&&!entry.checked);if(focusIndex<0)focusIndex=items.findIndex(entry=>!entry.checked);}if(focusIndex<0)el('filter').focus();else el('packing-item-'+focusIndex).focus();message(packingSummary(items).remaining===0?'全部已勾选，请确认实物也已带齐。':'核对进度已更新。');});label.append(checkbox,text);row.append(label);el('list').append(row);
+  });
+  el('empty').hidden=!(el('filter').checked&&count.remaining===0);el('empty').textContent='没有未勾选物品。';el('reset').disabled=items.length===0;el('copy').disabled=count.remaining===0;
+  dropDownload();
+  try{const blob=new Blob([serializePacking(items)],{type:'text/markdown;charset=utf-8'});downloadURL=URL.createObjectURL(blob);el('download').href=downloadURL;el('download').hidden=false;}
+  catch{message('无法准备下载，可复制左侧清单文字保存。');}
+}
+function loadItems(next){version++;items=next;el('source').value=serializePacking(items);render();}
+el('build').addEventListener('click',()=>{clearView();try{loadItems(parsePacking(el('source').value));message('清单已生成，请逐项核对。');}catch(error){message(error.message);}});
+el('source').addEventListener('input',()=>clearView('文字已修改，请重新生成清单。'));
+el('example').addEventListener('click',()=>{el('source').value=example;clearView('示例已恢复，请生成清单。');});
+el('filter').addEventListener('change',()=>{if(items.length)render();});
+el('reset').addEventListener('click',()=>{items.forEach(item=>item.checked=false);version++;el('source').value=serializePacking(items);render();message('已取消全部勾选，可以重新检查。');});
+el('file').addEventListener('change',async()=>{
+  const file=el('file').files[0];el('file').value='';clearView('正在本地读取清单…');const token=version;
+  try{const result=await readPackingFile(file);if(token!==version)return;loadItems(result.items);message('已导入清单与勾选进度。');}
+  catch(error){if(token===version)message(error.message);}
+});
+el('copy').addEventListener('click',async()=>{
+  const text=remainingPacking(items),token=version;if(!text){message('没有未勾选物品。');return;}
+  el('remaining').value=text;el('remaining').hidden=false;el('remaining-label').hidden=false;el('remaining').focus();el('remaining').select();
+  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(text);if(token===version)message('已复制未勾选物品。');}
+  catch{if(token===version)message('自动复制不可用，已选中结果，可手动复制。');}
+});
+window.addEventListener('pagehide',()=>{version++;dropDownload();});
+window.addEventListener('pageshow',event=>{if(event.persisted&&items.length)render();});
+</script></body></html>

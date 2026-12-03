@@ -47,6 +47,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 035 | [屏幕纯色检查器 / Screen Check](./screen-check.html) | 用六色纯背景人工查看固定亮点、暗点或色块，支持隐藏控制条 | 2026-11-29 |
 | 036 | [图片转 PDF / Image PDF](./image-pdf.html) | 将截图或照片按顺序转为每图一页的 PDF，支持自动横竖 A4 页面 | 2026-11-30 |
 | 037 | [图片用途水印 / Image Watermark](./image-watermark.html) | 给图片添加重复的用途文字水印，调整颜色、大小和深浅后导出 PNG | 2026-12-01 |
+| 038 | [打包勾选清单 / Packing Checklist](./packing-checklist.html) | 逐项勾选出门物品，只看未核对项，下载或导入带进度的文字清单 | 2026-12-03 |
+
+## 038 · 打包勾选清单
+
+**[打开打包勾选清单](https://zhongwilliam51-crypto.github.io/daily-useful-tools/packing-checklist.html)**
+
+每行填写一项物品，点击“生成清单”，核对实物后逐项勾选。“只看未勾选项”隐藏已勾选行；可以复制剩余物品，或下载当前进度 `packing-checklist.md`。下次导入该文件，或将内容粘贴回来再生成，即可恢复勾选状态。
+
+- 接受 1–200 项，每项去除首尾空白后为 1–100 个 Unicode 码点。同名物品分别保留，不排序、不去重；空行忽略。支持 CRLF、CR、LF 换行、中文与 emoji，不接受行内控制字符、方向控制字符或无效 Unicode。
+- 普通文字默认未勾选；`- [x] 手机`、`[X] 手机` 为已勾选，`- [ ] 手机`、`[ ] 手机` 为未勾选。标记后须有空格或 Tab 作为分隔。空名称会报错，其它不匹配标记的方括号文字作为普通名称保留。原文最多 50,000 个 UTF-16 码元，超限不截断。
+- 下载为 UTF-8、LF 换行的 Markdown 清单，每项一行，保留名称、顺序、同名项及勾选状态。勾选会同步左侧文字标记，后续可编辑；修改文字后需重新生成。文件导入只接受 `.txt`、`.md`，最多 128 KiB，严格解码 UTF-8，支持 UTF-8 BOM，非 UTF-8 或不完整文件明确报错。
+- 进度总数始终包含隐藏项目。全部勾选后剩余复制按钮禁用；“重新检查”取消全部勾选但保留物品。键盘勾选后保留焦点，筛选时移至下一项未勾选物品，全部完成时移回筛选控件。
+- 复制只包含未勾选物品名称，每行一项。复制时先显示并选中结果，自动复制不可用时可手动复制。编辑或勾选后立即更新导出，过期的异步复制或导入不会覆盖新状态。浏览器从页面缓存返回时，会重新创建可用的下载链接。
+- 无注册、网络请求或历史存储，不上传清单。没有自动保存，刷新会丢失当前页面进度，离开前可先下载。下载本页后可离线使用；勾选只记录人工核对，不判断物品是否实际带齐。
 
 ## 037 · 图片用途水印
 
@@ -626,7 +640,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 或 `image-watermark.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 或 `packing-checklist.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -669,6 +683,8 @@ node --test test-*.mjs
 图片转 PDF 覆盖文件和像素上限、白底 JPEG 编码、400 组居中布局、PDF 交叉引用字节偏移和流长度、页序与输出边界，并验证旧导出隔离、失败处理及读取中清空。
 
 图片用途水印覆盖图像尺寸与文件边界、Unicode 用途文字、白底和水印绘制顺序、长文字缩放、400 组图片比例，以及 PNG 失败、旧导出隔离和读取中清空。
+
+打包勾选清单覆盖标记与同名项保留、Unicode 和容量边界、500 组进度往返、严格 UTF-8 导入、筛选与键盘焦点，以及下载内容、复制回退、过期导入隔离和页面缓存恢复。
 
 ## 每日制作原则
 
