@@ -378,5 +378,15 @@
     "path": "packing-checklist.html",
     "category": "日常出行",
     "test": "node --test test-packing-checklist.mjs"
+  },
+  {
+    "id": 39,
+    "date": "2026-12-08",
+    "slug": "password-generator",
+    "title": "随机密码生成器 / Password Generator",
+    "problem": "创建密码时需要按长度与字符规则生成随机字符串，避免临时拼凑个人信息",
+    "path": "password-generator.html",
+    "category": "数字生活",
+    "test": "node --test test-password-generator.mjs"
   }
 ]

@@ -48,6 +48,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 036 | [图片转 PDF / Image PDF](./image-pdf.html) | 将截图或照片按顺序转为每图一页的 PDF，支持自动横竖 A4 页面 | 2026-11-30 |
 | 037 | [图片用途水印 / Image Watermark](./image-watermark.html) | 给图片添加重复的用途文字水印，调整颜色、大小和深浅后导出 PNG | 2026-12-01 |
 | 038 | [打包勾选清单 / Packing Checklist](./packing-checklist.html) | 逐项勾选出门物品，只看未核对项，下载或导入带进度的文字清单 | 2026-12-03 |
+| 039 | [随机密码生成器 / Password Generator](./password-generator.html) | 按长度与字符类别本地生成随机密码，可排除易混淆字符并复制 | 2026-12-08 |
+
+## 039 · 随机密码生成器
+
+**[打开随机密码生成器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/password-generator.html)**
+
+选择 8–64 个字符的长度，以及目标网站允许的小写字母、大写字母、数字或符号，点击“生成密码”。每个选中类别至少出现一次；结果默认隐藏，可显示或复制，不会自动复制。
+
+- 字母范围为 ASCII `a–z`、`A–Z`，数字为 `0–9`，符号固定为 `!#$%&*+-=?@_`。默认选择全部类别并排除易混淆的 `0 O o 1 I l`，共 68 种可选字符；关闭排除后共 74 种。至少选择一个类别，长度只接受 8–64 的十进制整数。
+- 随机源使用浏览器 [`crypto.getRandomValues`](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues)，不使用 `Math.random` 或网络服务。先拒绝 32 位随机数顶部不能整除字符数的区间，再取模选字符，避免取模偏差；若整条候选未覆盖全部选中类别，整条重新抽样，不固定类别位置。
+- 单次字符取样和整条候选筛选均有 128 次重试上限。随机源不可用、返回无效值、调用失败或无法得到合规候选时明确报错，不回退到较弱的随机源，也不提供半成品。
+- 展示各类别实际字符数，合计等于密码长度，不给出密码强度分数或破解时间估算。请按目标网站规则选择字符；本工具只生成字符串，不设置或修改任何账户密码。
+- 修改规则或清除结果立即移除旧密码并禁用复制，生成新结果时恢复默认隐藏。切到后台时重新隐藏，离开页面会清除当前结果。复制失败时会选中结果供手动复制；过期的异步复制结果不会覆盖新状态。
+- 无账号、外部依赖、网络请求或历史记录，不上传、不保存生成结果；下载本页后可离线使用。清除页面结果不会清空系统剪贴板，已复制的内容请自行管理。
 
 ## 038 · 打包勾选清单
 
@@ -640,7 +654,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 或 `packing-checklist.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 或 `password-generator.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -685,6 +699,8 @@ node --test test-*.mjs
 图片用途水印覆盖图像尺寸与文件边界、Unicode 用途文字、白底和水印绘制顺序、长文字缩放、400 组图片比例，以及 PNG 失败、旧导出隔离和读取中清空。
 
 打包勾选清单覆盖标记与同名项保留、Unicode 和容量边界、500 组进度往返、严格 UTF-8 导入、筛选与键盘焦点，以及下载内容、复制回退、过期导入隔离和页面缓存恢复。
+
+随机密码生成器覆盖字符池与排除规则、拒绝采样边界、整条候选重抽、90 组真实随机源配置、失败重试上限，以及隐藏、清除、复制回退和旧异步结果隔离。
 
 ## 每日制作原则
 
