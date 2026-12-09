@@ -49,6 +49,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 037 | [图片用途水印 / Image Watermark](./image-watermark.html) | 给图片添加重复的用途文字水印，调整颜色、大小和深浅后导出 PNG | 2026-12-01 |
 | 038 | [打包勾选清单 / Packing Checklist](./packing-checklist.html) | 逐项勾选出门物品，只看未核对项，下载或导入带进度的文字清单 | 2026-12-03 |
 | 039 | [随机密码生成器 / Password Generator](./password-generator.html) | 按长度与字符类别本地生成随机密码，可排除易混淆字符并复制 | 2026-12-08 |
+| 040 | [批量文本替换器 / Text Replace](./text-replace.html) | 一次替换或删除反复出现的固定文字，支持多行与特殊符号并预览复制 | 2026-12-09 |
+
+## 040 · 批量文本替换器
+
+**[打开批量文本替换器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/text-replace.html)**
+
+粘贴原文，填写“查找文字”与“替换为”，点击“生成结果”，核对后复制。“替换为”留空会删除每一处匹配内容；“使用示例”可直接体验，不会修改原文。
+
+- 按字面精确匹配，区分大小写；不使用正则表达式。点号、方括号、`$&`、`$1` 等作为普通文字，不展开替换模板。支持多行查找和多行替换；CRLF、CR 换行统一为 LF，其它空白保留，不整理或规范化 Unicode。
+- 从左到右、不重叠匹配：原文 `aaa` 查找 `aa` 替换为 `X` 得到 `Xa`。新插入的文字不会继续被本次替换处理。查找文字不能为空，但允许查找空格或换行；原文不能为空。
+- 展示匹配处数及原文、结果的 Unicode 码点数。没有匹配时明确提示并保留原文；全部删除时显示空结果并禁用复制。原文、查找和替换文字始终保留供核对，任意输入变化立即移除旧预览。
+- 原文最多 200,000 个 UTF-16 码元，查找和替换文字各最多 5,000 个，结果最多 500,000 个。生成前计算结果大小，超限报错，不截断或先构造过大结果。不完整 Unicode 字符明确报错。
+- 自动复制不可用时选中结果供手动复制。异步复制完成不会覆盖后续编辑或清空的状态。预览使用只读文本框，HTML 标签也仅作为文字显示。
+- 无账号、外部依赖、网络请求或存储，不上传文本。下载本页后可离线使用；刷新会清空当前内容，没有自动保存。
 
 ## 039 · 随机密码生成器
 
@@ -654,7 +668,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 或 `password-generator.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 或 `text-replace.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -701,6 +715,8 @@ node --test test-*.mjs
 打包勾选清单覆盖标记与同名项保留、Unicode 和容量边界、500 组进度往返、严格 UTF-8 导入、筛选与键盘焦点，以及下载内容、复制回退、过期导入隔离和页面缓存恢复。
 
 随机密码生成器覆盖字符池与排除规则、拒绝采样边界、整条候选重抽、90 组真实随机源配置、失败重试上限，以及隐藏、清除、复制回退和旧异步结果隔离。
+
+批量文本替换器覆盖字面与多行替换、非重叠匹配、删除、Unicode 与容量边界、结果扩展预检、500 组独立 split/join 核对，以及输入失效、复制回退和旧异步完成隔离。
 
 ## 每日制作原则
 

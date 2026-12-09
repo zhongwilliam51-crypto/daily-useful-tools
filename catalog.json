@@ -388,5 +388,15 @@
     "path": "password-generator.html",
     "category": "数字生活",
     "test": "node --test test-password-generator.mjs"
+  },
+  {
+    "id": 40,
+    "date": "2026-12-09",
+    "slug": "text-replace",
+    "title": "批量文本替换器 / Text Replace",
+    "problem": "文案或名单里同一段固定文字反复出现，需要一次替换或删除并核对结果",
+    "path": "text-replace.html",
+    "category": "日常效率",
+    "test": "node --test test-text-replace.mjs"
   }
 ]
