@@ -50,6 +50,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 038 | [打包勾选清单 / Packing Checklist](./packing-checklist.html) | 逐项勾选出门物品，只看未核对项，下载或导入带进度的文字清单 | 2026-12-03 |
 | 039 | [随机密码生成器 / Password Generator](./password-generator.html) | 按长度与字符类别本地生成随机密码，可排除易混淆字符并复制 | 2026-12-08 |
 | 040 | [批量文本替换器 / Text Replace](./text-replace.html) | 一次替换或删除反复出现的固定文字，支持多行与特殊符号并预览复制 | 2026-12-09 |
+| 041 | [图片取色器 / Image Color](./image-color.html) | 点击图片或输入像素坐标读取 HEX、RGB 和透明度，支持复制 | 2026-12-10 |
+
+## 041 · 图片取色器
+
+**[打开图片取色器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/image-color.html)**
+
+选择一张 PNG、JPEG 或 WebP 图片，点击图片取色，复制 HEX 或 RGB。也可以用键盘输入从 1 开始的 X、Y 像素坐标，再点击“按坐标取色”。“使用示例”提供四个色块，右下角为半透明色。
+
+- 使用浏览器解码后的原尺寸 Canvas，点击缩小预览时按显示比例映射回实际像素；坐标原点是图片左上角。载入后默认显示第一个像素，结果同时标明 X、Y，输入超界或非整数时清除旧颜色并报错。
+- 不透明颜色复制为 `#RRGGBB` 和 `rgb(r, g, b)`；透明颜色复制为 `#RRGGBBAA` 和 `rgba(r, g, b, a)`，Alpha 小数最多六位，同时显示不透明度与原始 Alpha 字节。完全透明时统一为 `#00000000`，不提供没有可见意义的隐藏 RGB。
+- 棋盘格仅为预览背景，不参与取样。颜色来自浏览器解码和 Canvas 读回；色彩配置、[透明度预乘与字节取整](https://html.spec.whatwg.org/multipage/canvas.html#premultiplied-alpha-and-the-2d-rendering-context)可能影响结果，不能作为实体颜料、印刷色或屏幕校色测量。动图只读取浏览器当前解码的静态画面，不逐帧分析。
+- 文件须为浏览器标注的 PNG、JPEG 或 WebP 类型，大于 0 且最多 10 MiB；解码后每边最多 8,000 像素，总计最多 20,000,000 像素。浏览器须先解码才能检查尺寸，超限、损坏、无法解码或读取失败均明确报错，不保留旧结果。
+- 修改坐标立即清除旧颜色；切换图片、使用示例、清空或离开页面会使先前的异步读取失效并释放对象 URL。复制不可用时选中颜色值供手动复制，旧复制完成不会覆盖后续状态。
+- 无账号、外部依赖、网络请求或历史存储，不上传图片。下载本页后可离线使用；刷新或离开后需重新选择图片。
 
 ## 040 · 批量文本替换器
 
@@ -668,7 +682,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 或 `text-replace.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 或 `image-color.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -717,6 +731,8 @@ node --test test-*.mjs
 随机密码生成器覆盖字符池与排除规则、拒绝采样边界、整条候选重抽、90 组真实随机源配置、失败重试上限，以及隐藏、清除、复制回退和旧异步结果隔离。
 
 批量文本替换器覆盖字面与多行替换、非重叠匹配、删除、Unicode 与容量边界、结果扩展预检、500 组独立 split/join 核对，以及输入失效、复制回退和旧异步完成隔离。
+
+图片取色器覆盖文件与像素边界、坐标验证、500 组缩放映射、500 组颜色往返、透明度与全透明归零，以及旧图片解码隔离、对象 URL 释放、读取失败和复制回退。
 
 ## 每日制作原则
 

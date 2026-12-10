@@ -398,5 +398,15 @@
     "path": "text-replace.html",
     "category": "日常效率",
     "test": "node --test test-text-replace.mjs"
+  },
+  {
+    "id": 41,
+    "date": "2026-12-10",
+    "slug": "image-color",
+    "title": "图片取色器 / Image Color",
+    "problem": "想复用截图或照片中的颜色，却难以得到对应像素的颜色值与透明度",
+    "path": "image-color.html",
+    "category": "图像工具",
+    "test": "node --test test-image-color.mjs"
   }
 ]
