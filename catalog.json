@@ -408,5 +408,15 @@
     "path": "image-color.html",
     "category": "图像工具",
     "test": "node --test test-image-color.mjs"
+  },
+  {
+    "id": 42,
+    "date": "2026-12-11",
+    "slug": "battery-runtime",
+    "title": "电池续航估算器 / Battery Runtime",
+    "problem": "电池标注的 Wh 或 mAh 难以直观看出能让设备使用多久，还需考虑功率和不可用电量",
+    "path": "battery-runtime.html",
+    "category": "数码生活",
+    "test": "node --test test-battery-runtime.mjs"
   }
 ]

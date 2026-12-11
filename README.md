@@ -51,6 +51,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 039 | [随机密码生成器 / Password Generator](./password-generator.html) | 按长度与字符类别本地生成随机密码，可排除易混淆字符并复制 | 2026-12-08 |
 | 040 | [批量文本替换器 / Text Replace](./text-replace.html) | 一次替换或删除反复出现的固定文字，支持多行与特殊符号并预览复制 | 2026-12-09 |
 | 041 | [图片取色器 / Image Color](./image-color.html) | 点击图片或输入像素坐标读取 HEX、RGB 和透明度，支持复制 | 2026-12-10 |
+| 042 | [电池续航估算器 / Battery Runtime](./battery-runtime.html) | 用 Wh 或 mAh 与电压，按平均功率和可用比例估算续航 | 2026-12-11 |
+
+## 042 · 电池续航估算器
+
+**[打开电池续航估算器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/battery-runtime.html)**
+
+选择电池容量单位，填写容量、设备平均功率和可用比例，点击“估算续航”。选择 mAh 时还需填写同一容量标注对应的额定电压；选择 Wh 时电压输入禁用、不参与计算。结果可复制，包含电量、功率、可用比例和估算时间。
+
+- 换算为 `Wh = mAh × V ÷ 1000`，再计算 `可用 Wh = Wh × 可用比例 ÷ 100`、`小时 = 可用 Wh ÷ W`。mAh 必须配合标注的额定电压，不能直接套用 USB 输出电压；如产品已标注 Wh，可直接使用。[Anker 的单位换算说明](https://www.anker.com/uk/blogs/power-banks/mah-to-wh)解释了电荷容量与电量的区别。
+- 示例 `20,000 mAh × 3.7 V = 74 Wh`，按 80% 可用、10 W 恒定平均负载得到 59.2 Wh、约 5 小时 55 分钟 12 秒。80% 仅为可修改的示例假设，不代表任何产品实测效率；可将转换损耗、老化和保留电量合并在可用比例中，不再额外重复扣减。
+- 填写预计持续平均功率，电源端口或充电器的最大输出功率不等于设备实际用电功率。功率变化、温度、保护截止和设备兼容性都会影响实际结果；本工具不保证供电时间，也不判断电源是否带得动设备。
+- 输入接受普通十进制数，最多 10 位整数、4 位小数，允许首尾空格与前导零；不接受科学计数法、千分位、负数或省略整数部分的小数。Wh 容量为 0.0001–1,000,000；mAh 容量为 0.0001–1,000,000,000；电压为 0.1–1,000 V；功率为 0.01–1,000,000 W；可用比例为 1–100%。换算后额定电量仍不能超过 1,000,000 Wh。
+- 持续时间由未格式化的数值计算，小于 1 秒显示“少于 1 秒”，其它按最近整数秒显示天、小时、分钟和秒；电量显示最多 8 位有效数字。修改参数立即移除旧结果，切换单位保留容量字面值并提醒重新核对，不会擅自换数。
+- 自动复制不可用时选中完整结果供手动复制，过期复制完成不会覆盖后续编辑或清空的状态。无账号、外部依赖、网络请求或历史存储，可下载页面离线计算。
 
 ## 041 · 图片取色器
 
@@ -682,7 +696,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 或 `image-color.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 或 `battery-runtime.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -733,6 +747,8 @@ node --test test-*.mjs
 批量文本替换器覆盖字面与多行替换、非重叠匹配、删除、Unicode 与容量边界、结果扩展预检、500 组独立 split/join 核对，以及输入失效、复制回退和旧异步完成隔离。
 
 图片取色器覆盖文件与像素边界、坐标验证、500 组缩放映射、500 组颜色往返、透明度与全透明归零，以及旧图片解码隔离、对象 URL 释放、读取失败和复制回退。
+
+电池续航估算器覆盖 mAh/Wh 换算、可用比例、500 组能量守恒与单位等价核对、容量与输入边界、时间取整进位，以及单位切换、旧结果清除和异步复制隔离。
 
 ## 每日制作原则
 
