@@ -52,6 +52,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 040 | [批量文本替换器 / Text Replace](./text-replace.html) | 一次替换或删除反复出现的固定文字，支持多行与特殊符号并预览复制 | 2026-12-09 |
 | 041 | [图片取色器 / Image Color](./image-color.html) | 点击图片或输入像素坐标读取 HEX、RGB 和透明度，支持复制 | 2026-12-10 |
 | 042 | [电池续航估算器 / Battery Runtime](./battery-runtime.html) | 用 Wh 或 mAh 与电压，按平均功率和可用比例估算续航 | 2026-12-11 |
+| 043 | [花盆用土估算器 / Pot Soil](./pot-soil.html) | 按花盆内径、内高和顶部留空估算升数，支持多个花盆与袋数换算 | 2026-12-12 |
+
+## 043 · 花盆用土估算器
+
+**[打开花盆用土估算器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/pot-soil.html)**
+
+测量圆形花盆的盆口内径、盆底内径及内部高度，填写顶部要留出的空间与相同花盆数量，点击“估算用土”。每袋容量为选填项，留空只算升数；填写后按体积向上取整换算袋数，可复制参数和结果。
+
+- 将侧壁近似直线的圆形花盆看作圆台，上下内径相等时为圆柱；不适用于方盆、鼓肚或明显弯曲的盆壁。请使用内部尺寸，不使用外径、壁厚或包含盆脚的高度。
+- 顶部留空后，先按高度线性插值算出土面半径，再使用圆台体积 `V = πh(r₁² + r₁r₂ + r₂²) / 3`，最后将立方厘米除以 1000 换算成升。不能简单按剩余高度比例缩小整盆体积；[Wolfram MathWorld 的圆台公式](https://mathworld.wolfram.com/ConicalFrustum.html)给出了半径插值与体积关系。
+- 显示每盆计划填充体积、全部花盆总量及装满至盆口的单盆体积。剖面图按输入比例绘制，绿色为计划填充区域，虚线为土面；袋数始终使用未四舍五入的总量计算，显示升数保留两位小数，小于 0.01 L 时明确显示“少于 0.01 L”。
+- 这是按空盆填充估算，尚未扣除根团、旧土或底层填料，也不推断土壤压实、包装松紧或额外备用量，不代表精确采购量。每袋容量应填写包装标注的升数，不将重量直接当作体积。
+- 尺寸接受普通十进制数，最多 5 位整数、2 位小数，允许首尾空格与前导零；盆口内径、盆底内径、内高为 0.1–2000 cm；顶部留空可为 0，须小于内高；数量为 1–1000 的整数；每袋容量选填，填写时为 0.1–10000 L。不接受科学计数法、千分位、负数或省略整数部分的小数。
+- 任意参数变化立即清除旧结果和示意图。错误输入明确报错，复制不可用时选中完整结果供手动复制，旧异步复制不会覆盖后续状态。无账号、外部依赖、网络请求或历史存储，可下载页面离线使用。
 
 ## 042 · 电池续航估算器
 
@@ -696,7 +710,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 或 `battery-runtime.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 或 `pot-soil.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -749,6 +763,8 @@ node --test test-*.mjs
 图片取色器覆盖文件与像素边界、坐标验证、500 组缩放映射、500 组颜色往返、透明度与全透明归零，以及旧图片解码隔离、对象 URL 释放、读取失败和复制回退。
 
 电池续航估算器覆盖 mAh/Wh 换算、可用比例、500 组能量守恒与单位等价核对、容量与输入边界、时间取整进位，以及单位切换、旧结果清除和异步复制隔离。
+
+花盆用土估算器覆盖土面半径插值、圆柱和反向收口、留空与容量边界、袋数取整、400 组独立 Simpson 积分核对、体积缩放守恒，以及剖面绘制、输入失效和异步复制隔离。
 
 ## 每日制作原则
 

@@ -418,5 +418,15 @@
     "path": "battery-runtime.html",
     "category": "数码生活",
     "test": "node --test test-battery-runtime.mjs"
+  },
+  {
+    "id": 43,
+    "date": "2026-12-12",
+    "slug": "pot-soil",
+    "title": "花盆用土估算器 / Pot Soil",
+    "problem": "换盆时难以从盆口尺寸判断需要多少升土，也容易漏算顶部留空和多个花盆的总量",
+    "path": "pot-soil.html",
+    "category": "居家园艺",
+    "test": "node --test test-pot-soil.mjs"
   }
 ]
