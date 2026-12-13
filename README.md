@@ -53,6 +53,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 041 | [图片取色器 / Image Color](./image-color.html) | 点击图片或输入像素坐标读取 HEX、RGB 和透明度，支持复制 | 2026-12-10 |
 | 042 | [电池续航估算器 / Battery Runtime](./battery-runtime.html) | 用 Wh 或 mAh 与电压，按平均功率和可用比例估算续航 | 2026-12-11 |
 | 043 | [花盆用土估算器 / Pot Soil](./pot-soil.html) | 按花盆内径、内高和顶部留空估算升数，支持多个花盆与袋数换算 | 2026-12-12 |
+| 044 | [图片旋转翻转器 / Image Turn](./image-turn.html) | 按当前画面左右旋转或水平、垂直翻转，预览后导出 PNG | 2026-12-13 |
+
+## 044 · 图片旋转翻转器
+
+**[打开图片旋转翻转器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/image-turn.html)**
+
+选择 PNG、JPEG 或 WebP 图片，点击“向左转 90°”“向右转 90°”“左右翻转”或“上下翻转”，核对预览后点击“下载 PNG”。“恢复原方向”保留已选图片，将所有调整重置；“清空”移除图片与下载链接。
+
+- 操作依次作用于当前画面，使用整数正交方向矩阵组合。例如先向右转再左右翻转，与先左右翻转再向右转不同。四次同向旋转或两次相同翻转会回到原方向，90°/270° 旋转交换输出宽高。
+- 每次从同一张浏览器解码后的原图重新绘制，不使用上一次预览作输入；不缩放原图像素尺寸。浏览器可能先处理图片方向信息，“原方向”以浏览器实际解码的画面为准，不推断拍摄方向。
+- 输出为静态 `adjusted-image.png`，保留透明背景，棋盘格不进入文件。动图不保留动画，JPEG 转 PNG 后文件可能变大；颜色与透明度以浏览器 Canvas 编码结果为准。不覆盖原文件、不自动下载。
+- 输入文件须由浏览器标注为 PNG、JPEG 或 WebP，大于 0 且最多 10 MiB；解码后每边最多 8,000 像素、总计最多 16,000,000 像素。浏览器先解码才能检查尺寸，超限、损坏或无法解码时明确报错。
+- 每次调整立即移除旧下载地址，只有最新 PNG 成功生成后才显示下载。导出为空或失败时保留可重试的预览；切换图片、清空或离开页面会隔离旧读取和旧导出，并释放对象 URL。离开后返回需要重新选择图片。
+- 无账号、外部依赖、网络请求或历史存储，不上传图片。可下载页面离线使用。
 
 ## 043 · 花盆用土估算器
 
@@ -710,7 +724,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 或 `pot-soil.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 、`pot-soil.html` 或 `image-turn.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -765,6 +779,8 @@ node --test test-*.mjs
 电池续航估算器覆盖 mAh/Wh 换算、可用比例、500 组能量守恒与单位等价核对、容量与输入边界、时间取整进位，以及单位切换、旧结果清除和异步复制隔离。
 
 花盆用土估算器覆盖土面半径插值、圆柱和反向收口、留空与容量边界、袋数取整、400 组独立 Simpson 积分核对、体积缩放守恒，以及剖面绘制、输入失效和异步复制隔离。
+
+图片旋转翻转器覆盖方向矩阵、500 组独立像素数组核对、奇数尺寸与宽高交换、文件和像素边界，以及旧图片解码、旧 PNG 导出隔离、URL 释放、失败重试和页面离开清理。
 
 ## 每日制作原则
 

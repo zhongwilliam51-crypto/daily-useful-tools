@@ -428,5 +428,15 @@
     "path": "pot-soil.html",
     "category": "居家园艺",
     "test": "node --test test-pot-soil.mjs"
+  },
+  {
+    "id": 44,
+    "date": "2026-12-13",
+    "slug": "image-turn",
+    "title": "图片旋转翻转器 / Image Turn",
+    "problem": "照片方向不对或截图呈镜像，需要按当前画面调整后导出图片",
+    "path": "image-turn.html",
+    "category": "图像工具",
+    "test": "node --test test-image-turn.mjs"
   }
 ]
