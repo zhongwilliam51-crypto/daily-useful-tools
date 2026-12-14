@@ -54,6 +54,21 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 042 | [电池续航估算器 / Battery Runtime](./battery-runtime.html) | 用 Wh 或 mAh 与电压，按平均功率和可用比例估算续航 | 2026-12-11 |
 | 043 | [花盆用土估算器 / Pot Soil](./pot-soil.html) | 按花盆内径、内高和顶部留空估算升数，支持多个花盆与袋数换算 | 2026-12-12 |
 | 044 | [图片旋转翻转器 / Image Turn](./image-turn.html) | 按当前画面左右旋转或水平、垂直翻转，预览后导出 PNG | 2026-12-13 |
+| 045 | [图片区域遮盖器 / Image Cover](./image-cover.html) | 拖选或按坐标用不透明黑块遮盖图片区域，支持撤销并导出 PNG | 2026-12-14 |
+
+## 045 · 图片区域遮盖器
+
+**[打开图片区域遮盖器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/image-cover.html)**
+
+打开图片，拖选要遮盖的区域，或填写从 1 开始的 X、Y 起点与像素宽高，再点击“应用遮盖”。核对整张图片后下载 `covered-image.png`。可应用最多 20 个矩形，并用“撤销上次遮盖”逐步恢复当前页面。
+
+- 使用完全不透明的黑色矩形，直接写入导出图片像素；不使用模糊或马赛克。虚线框仅为待应用选区，不能当作已完成遮盖。工具不会自动识别姓名、地址或其它敏感内容，也不能替你判断其它可见内容是否透露信息。
+- 拖选支持正向、反向与缩小预览，将边缘向外取整至原图像素边界，捕获移出图片的指针并裁到图片边界。手机图片区域用于拖选，滚动页面时请从图片之外滑动；键盘用户可以直接填写坐标。
+- 坐标与宽高只接受 1–4 位正整数，允许首尾空白与前导零，选区必须完全处于图片内部。无面积的拖动、空白尺寸、科学计数法或超界输入均不应用。每次从原图重绘全部已应用黑块，撤销不会累积像素误差。
+- 新选区或坐标修改立即移除旧下载链接。有未应用选区或无效坐标时暂停下载；“取消选区”丢弃选区并重新准备已有遮盖的 PNG。没有已应用遮盖时不提供下载。编码失败保留可重试的预览；旧导出完成不会重新出现。
+- 输入由浏览器标注的 PNG、JPEG 或 WebP，须大于 0 且最多 10 MiB。解码后每边最多 8,000 像素，总计最多 16,000,000 像素；浏览器先解码才能检查尺寸。超限、解码或绘制失败时清除旧预览并报错。
+- 保留原图像素尺寸，输出为静态 PNG，动图不会保留动画，原文件不被覆盖。棋盘格不进入图片，未遮盖区域的透明度按浏览器 Canvas 编码保留。撤销只影响当前页面，不修改已下载文件。
+- 无账号、外部依赖、网络请求或历史存储，不上传图片；可下载页面离线使用。切换图片、清空或离开会隔离旧读取与导出，并释放对象 URL；离开后返回需重新选择。
 
 ## 044 · 图片旋转翻转器
 
@@ -724,7 +739,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 、`pot-soil.html` 或 `image-turn.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 、`pot-soil.html` 、`image-turn.html` 或 `image-cover.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -781,6 +796,8 @@ node --test test-*.mjs
 花盆用土估算器覆盖土面半径插值、圆柱和反向收口、留空与容量边界、袋数取整、400 组独立 Simpson 积分核对、体积缩放守恒，以及剖面绘制、输入失效和异步复制隔离。
 
 图片旋转翻转器覆盖方向矩阵、500 组独立像素数组核对、奇数尺寸与宽高交换、文件和像素边界，以及旧图片解码、旧 PNG 导出隔离、URL 释放、失败重试和页面离开清理。
+
+图片区域遮盖器覆盖选区边界、400 组缩放拖选、黑块不透明与像素范围、待应用选区不导出、撤销和 20 区域上限，以及旧图片与 PNG 隔离、编码/绘制失败和 URL 清理。
 
 ## 每日制作原则
 

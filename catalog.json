@@ -438,5 +438,15 @@
     "path": "image-turn.html",
     "category": "图像工具",
     "test": "node --test test-image-turn.mjs"
+  },
+  {
+    "id": 45,
+    "date": "2026-12-14",
+    "slug": "image-cover",
+    "title": "图片区域遮盖器 / Image Cover",
+    "problem": "分享截图前需要手动遮住姓名、地址等不想展示的区域，并得到实际写入黑块的图片",
+    "path": "image-cover.html",
+    "category": "图像工具",
+    "test": "node --test test-image-cover.mjs"
   }
 ]
