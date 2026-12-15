@@ -448,5 +448,15 @@
     "path": "image-cover.html",
     "category": "图像工具",
     "test": "node --test test-image-cover.mjs"
+  },
+  {
+    "id": 46,
+    "date": "2026-12-15",
+    "slug": "amount-total",
+    "title": "金额清单合计器 / Amount Total",
+    "problem": "零散消费或退款记录需要逐项加总，既要处理正负数又要核对是否漏算或解析错误",
+    "path": "amount-total.html",
+    "category": "日常效率",
+    "test": "node --test test-amount-total.mjs"
   }
 ]

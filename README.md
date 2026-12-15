@@ -55,6 +55,20 @@ Small, practical tools for real-life problems. Open source. No sign-up.
 | 043 | [花盆用土估算器 / Pot Soil](./pot-soil.html) | 按花盆内径、内高和顶部留空估算升数，支持多个花盆与袋数换算 | 2026-12-12 |
 | 044 | [图片旋转翻转器 / Image Turn](./image-turn.html) | 按当前画面左右旋转或水平、垂直翻转，预览后导出 PNG | 2026-12-13 |
 | 045 | [图片区域遮盖器 / Image Cover](./image-cover.html) | 拖选或按坐标用不透明黑块遮盖图片区域，支持撤销并导出 PNG | 2026-12-14 |
+| 046 | [金额清单合计器 / Amount Total](./amount-total.html) | 按行精确汇总正负金额并展示核对清单，支持备注与结果复制 | 2026-12-15 |
+
+## 046 · 金额清单合计器
+
+**[打开金额清单合计器](https://zhongwilliam51-crypto.github.io/daily-useful-tools/amount-total.html)**
+
+每行填写一个金额，也可填写“备注 空格 金额”，金额必须在行尾。点击“合计金额”，查看正数、负数和净合计，再核对下方每条记录。可复制完整清单、原行号和所有合计。
+
+- 全部金额须为同一币种，固定以两位小数表示，不换汇、不识别币种，也不自动判断收入或支出。正负号按你的记账口径填写，例如消费为正、退款为负。示例 `午餐 38.50`、`交通 12`、`退回 -5` 得到正数 50.50、负数 -5.00、净合计 45.50。
+- 金额接受可选 `+`、`-`，1–9 位整数及最多两位小数；一位小数补零，无小数补 `.00`，负零规范为 `0.00`。使用 BigInt 整数“分”相加，不将金额转成浮点小数。显示与复制固定两位小数，大额合计显示千分位。
+- 不接受货币符号、千分位、科学计数法、括号负数、算式、三位小数、`.5` 或 `1.`。备注与末尾金额由空格或 Tab 分隔，备注最多 100 个 Unicode 码点，保留顺序与重复记录。每行末尾数字才计入金额，前面的数字作为备注，需人工核对解析结果。
+- CRLF、CR 换行统一为 LF；首尾空白去除、空行忽略，核对表保留原始行号。最多 1000 条有效记录，原文最多 100,000 个 UTF-16 码元。不完整 Unicode、行内控制字符和方向控制符会报错；任何一行有误都停止整次计算，并给出相关行号，不跳过错误记录。
+- 原文保留不改写，备注和金额用纯文本显示，类似 HTML 的文字不会执行。修改输入、清空或计算失败立即移除旧表格、旧合计及复制结果。自动复制不可用时选中完整结果供手动复制，过期异步完成不会覆盖新状态。
+- 无账号、外部依赖、网络请求或历史存储，清单只在本地处理。可下载页面离线使用；刷新会丢失当前记录。
 
 ## 045 · 图片区域遮盖器
 
@@ -739,7 +753,7 @@ https://example.com/article?id=42#read
 
 ## 本地使用 / Use offline
 
-下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 、`pot-soil.html` 、`image-turn.html` 或 `image-cover.html`，即可直接使用；无需安装依赖。
+下载本仓库后，双击 `index.html`、`link-cleaner.html`、`unit-price.html`、`list-cleaner.html`、`bill-split.html`、`image-shrink.html`、`recipe-scale.html`、`date-offset.html`、`random-groups.html`、`time-total.html`、`transfer-time.html`、`list-compare.html`、`file-checksum.html`、`calendar-event.html`、`wifi-qr.html`、`leave-plan.html`、`contact-card.html`、`text-limit.html`、`print-scale.html`、`table-markdown.html`、`shared-free-time.html`、`appliance-energy.html`、`hong-kong-time.html`、`cart-threshold.html`、`print-pages.html`、`group-settle.html`、`unwrap-text.html`、`subtitle-shift.html`、`text-diff.html`、`box-fit.html`、`duty-roster.html`、`teleprompter.html` 、`link-qr.html` 、`image-join.html` 、`stage-timer.html` 、`screen-check.html` 、`image-pdf.html` 、`image-watermark.html` 、`packing-checklist.html` 、`password-generator.html` 、`text-replace.html` 、`image-color.html` 、`battery-runtime.html` 、`pot-soil.html` 、`image-turn.html` 、`image-cover.html` 或 `amount-total.html`，即可直接使用；无需安装依赖。
 
 也可以用静态服务器预览：
 
@@ -798,6 +812,8 @@ node --test test-*.mjs
 图片旋转翻转器覆盖方向矩阵、500 组独立像素数组核对、奇数尺寸与宽高交换、文件和像素边界，以及旧图片解码、旧 PNG 导出隔离、URL 释放、失败重试和页面离开清理。
 
 图片区域遮盖器覆盖选区边界、400 组缩放拖选、黑块不透明与像素范围、待应用选区不导出、撤销和 20 区域上限，以及旧图片与 PNG 隔离、编码/绘制失败和 URL 清理。
+
+金额清单合计器覆盖整数分解析、正负与零、大额精度、原行号与重复备注、Unicode 和容量边界、500 组独立金额守恒核对，以及纯文本表格、错误输入失效和异步复制隔离。
 
 ## 每日制作原则
 
