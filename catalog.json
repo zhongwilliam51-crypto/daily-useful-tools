@@ -458,5 +458,15 @@
     "path": "amount-total.html",
     "category": "日常效率",
     "test": "node --test test-amount-total.mjs"
+  },
+  {
+    "id": 47,
+    "date": "2026-12-19",
+    "slug": "pace-plan",
+    "title": "跑步配速计划器 / Pace Plan",
+    "problem": "按距离和目标用时生成匀速配速与分段累计时间，对照手表核对各距离点",
+    "path": "pace-plan.html",
+    "category": "日常运动",
+    "test": "node --test test-pace-plan.mjs"
   }
 ]
