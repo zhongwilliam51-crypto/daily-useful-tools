@@ -468,5 +468,15 @@
     "path": "pace-plan.html",
     "category": "日常运动",
     "test": "node --test test-pace-plan.mjs"
+  },
+  {
+    "id": 48,
+    "date": "2026-12-21",
+    "slug": "item-labels",
+    "title": "物品标签打印器 / Item Labels",
+    "problem": "收纳箱、抽屉和文件夹缺少清楚标签，逐张排版打印费时",
+    "path": "item-labels.html",
+    "category": "日常收纳",
+    "test": "node --test test-item-labels.mjs"
   }
 ]
